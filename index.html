@@ -1,248 +1,121 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#07111f" />
-  <title>Kiné PGA — Studio de révision</title>
-  <meta name="description" content="Application de révision du parcours Kiné PGA : modules, médias, mémorisation active, quiz et progression." />
-  <style>
-    :root{
-      --bg:#07111f;--panel:#0d1b2d;--panel2:#11243a;--text:#eef7ff;--muted:#9cb1c7;
-      --accent:#65e6c4;--accent2:#79a8ff;--warn:#ffd37a;--danger:#ff8f9b;--line:#213750;
-      --shadow:0 20px 60px rgba(0,0,0,.28);--radius:22px;
-    }
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
-      radial-gradient(circle at 85% 5%,rgba(121,168,255,.18),transparent 28%),
-      radial-gradient(circle at 5% 20%,rgba(101,230,196,.12),transparent 25%),var(--bg);color:var(--text)}
-    button,input{font:inherit} button{cursor:pointer}
-    .app{min-height:100vh}.shell{max-width:1220px;margin:auto;padding:24px}
-    .topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:rgba(7,17,31,.78);border-bottom:1px solid rgba(255,255,255,.06)}
-    .topbar .shell{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#07111f;font-weight:900;box-shadow:0 10px 30px rgba(101,230,196,.2)}
-    .brand small{display:block;font-weight:600;color:var(--muted);letter-spacing:0}
-    nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.navbtn,.ghost,.primary,.choice{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);border-radius:13px;padding:10px 14px}
-    .navbtn.active,.navbtn:hover,.ghost:hover{border-color:#3a5a7f;background:rgba(121,168,255,.08)}
-    .hero{padding:62px 0 28px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:stretch}
-    .heroCard,.card{background:linear-gradient(180deg,rgba(17,36,58,.94),rgba(13,27,45,.94));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .heroCard{padding:38px;position:relative;overflow:hidden}.heroCard:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,rgba(101,230,196,.16),rgba(121,168,255,.1));right:-90px;top:-80px;filter:blur(2px)}
-    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--accent);font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em}.dot{width:8px;height:8px;border-radius:99px;background:var(--accent);box-shadow:0 0 18px var(--accent)}
-    h1{font-size:clamp(2.4rem,5vw,4.7rem);line-height:.96;letter-spacing:-.055em;margin:16px 0 18px;max-width:820px}
-    .lead{font-size:1.08rem;color:#c4d5e6;line-height:1.7;max-width:760px}.heroActions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-    .primary{border:0;background:linear-gradient(135deg,var(--accent),#5ed5ff);color:#05121d;font-weight:850;padding:13px 18px;box-shadow:0 12px 28px rgba(101,230,196,.18)}
-    .progressCard{padding:28px;display:flex;flex-direction:column;justify-content:space-between}.ring{width:145px;height:145px;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 0%,#19324b 0);position:relative}
-    .ring:after{content:"";position:absolute;inset:14px;border-radius:50%;background:#0d1b2d}.ring span{position:relative;z-index:1;font-weight:900;font-size:1.7rem}.muted{color:var(--muted)}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat{padding:14px;border-radius:16px;background:#0a1726;border:1px solid var(--line)}.stat b{display:block;font-size:1.2rem}.stat small{color:var(--muted)}
-    .section{padding:28px 0 42px}.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.sectionHead h2{font-size:1.8rem;letter-spacing:-.03em;margin:0}.sectionHead p{margin:5px 0 0;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.module{padding:22px;display:flex;flex-direction:column;min-height:270px}.moduleTop{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{padding:6px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.78rem}.mediaPill{color:var(--accent);border-color:rgba(101,230,196,.25)}
-    .module h3{font-size:1.35rem;margin:22px 0 8px}.module p{color:#afc2d5;line-height:1.55;margin:0}.moduleActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:20px}.module .primary,.module .ghost{padding:9px 12px;font-size:.9rem}
-    .done{outline:1px solid rgba(101,230,196,.45)}.done .pill.status{color:var(--accent)}
-    .panel{display:none}.panel.active{display:block}
-    .studyLayout{display:grid;grid-template-columns:310px 1fr;gap:18px}.side{padding:16px;height:max-content;position:sticky;top:88px}.lessonList{display:grid;gap:8px}.lessonBtn{width:100%;text-align:left;padding:13px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--text)}.lessonBtn:hover,.lessonBtn.active{background:#122943;border-color:#294663}.lessonBtn small{display:block;color:var(--muted);margin-top:4px}
-    .lesson{padding:28px}.lesson h2{font-size:2rem;margin:6px 0 12px}.notice{border:1px solid rgba(255,211,122,.28);background:rgba(255,211,122,.07);padding:15px 16px;border-radius:15px;color:#ffe6ad;line-height:1.55}.lessonBlock{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.lessonBlock h3{margin:0 0 10px}.lessonBlock p,.lessonBlock li{line-height:1.65;color:#c5d5e4}
-    audio,video{width:100%;margin-top:12px;border-radius:14px;background:#050b13}.mediaMissing{display:none;color:var(--warn);font-size:.9rem;margin-top:8px}
-    .flashcards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.flash{min-height:220px;padding:24px;display:flex;flex-direction:column;justify-content:center;transition:.2s;cursor:pointer}.flash:hover{transform:translateY(-2px)}.flash .answer{display:none;color:#dbe9f5;line-height:1.6}.flash.revealed .question{display:none}.flash.revealed .answer{display:block}.flash small{color:var(--accent);font-weight:800;margin-bottom:12px}
-    .quizWrap{max-width:820px;margin:auto}.quizCard{padding:30px}.qMeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}.quizCard h3{font-size:1.5rem;line-height:1.35}.choices{display:grid;gap:11px;margin-top:22px}.choice{text-align:left;padding:14px 16px}.choice:hover{border-color:#4b7097}.choice.correct{border-color:var(--accent);background:rgba(101,230,196,.1)}.choice.wrong{border-color:var(--danger);background:rgba(255,143,155,.09)}.feedback{margin-top:18px;display:none;padding:14px;border-radius:14px;background:#0a1726;line-height:1.5}.quizFooter{display:flex;justify-content:flex-end;margin-top:18px}
-    .empty{padding:26px;text-align:center;color:var(--muted)}
-    footer{padding:45px 0 55px;color:#7f96ad;font-size:.88rem;text-align:center}
-    @media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.studyLayout{grid-template-columns:1fr}.side{position:static}.flashcards{grid-template-columns:1fr}}
-    @media(max-width:620px){.shell{padding-left:16px;padding-right:16px}.topbar .shell{align-items:flex-start}.brand small{display:none}nav{gap:5px}.navbtn{padding:8px 10px;font-size:.82rem}.hero{padding-top:36px}.heroCard{padding:25px}.progressCard{padding:22px}.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.lesson{padding:21px}.quizCard{padding:22px}}
-  </style>
-</head>
-<body>
-<div class="app">
-  <header class="topbar">
-    <div class="shell">
-      <div class="brand"><div class="logo">K</div><div>Kiné PGA<small>Studio de révision</small></div></div>
-      <nav>
-        <button class="navbtn active" data-view="home">Accueil</button>
-        <button class="navbtn" data-view="study">Cours</button>
-        <button class="navbtn" data-view="cards">Fiches</button>
-        <button class="navbtn" data-view="quiz">Quiz</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="shell">
-    <section id="home" class="panel active">
-      <div class="hero">
-        <div class="heroCard">
-          <div class="eyebrow"><span class="dot"></span> Parcours pédagogique interactif</div>
-          <h1>Comprendre. Retenir. Réutiliser.</h1>
-          <p class="lead">Un espace de révision conçu autour des 6 modules Kiné PGA. Écoute les enregistrements, revois les points clés, teste-toi sans regarder la réponse et mesure ta progression directement dans ton navigateur.</p>
-          <div class="heroActions">
-            <button class="primary" id="continueBtn">Continuer ma révision</button>
-            <button class="ghost" data-go="quiz">Lancer un quiz</button>
-          </div>
-        </div>
-        <div class="heroCard progressCard">
-          <div>
-            <div class="ring" id="progressRing"><span id="progressPct">0%</span></div>
-            <div style="text-align:center;margin-top:15px"><b>Progression du parcours</b><div class="muted" style="margin-top:5px">Enregistrée localement sur cet appareil</div></div>
-          </div>
-          <div class="stats">
-            <div class="stat"><b id="doneCount">0/6</b><small>modules vus</small></div>
-            <div class="stat"><b id="bestScore">—</b><small>meilleur quiz</small></div>
-            <div class="stat"><b id="streak">0</b><small>sessions</small></div>
-          </div>
-        </div>
-      </div>
-
-      <section class="section">
-        <div class="sectionHead"><div><h2>Les 6 modules</h2><p>Chaque module combine révision active et média original lorsqu’il est disponible.</p></div></div>
-        <div class="grid" id="moduleGrid"></div>
-      </section>
-    </section>
-
-    <section id="study" class="panel section">
-      <div class="sectionHead"><div><h2>Mode cours</h2><p>Un module à la fois, avec rappel actif et support multimédia.</p></div></div>
-      <div class="studyLayout">
-        <aside class="card side"><div class="lessonList" id="lessonList"></div></aside>
-        <article class="card lesson" id="lessonContent"></article>
-      </div>
-    </section>
-
-    <section id="cards" class="panel section">
-      <div class="sectionHead"><div><h2>Fiches de mémorisation</h2><p>Clique sur une carte pour révéler la réponse. Les cartes factuelles seront enrichies dès que le support du cours sera ajouté.</p></div></div>
-      <div class="flashcards" id="flashcards"></div>
-    </section>
-
-    <section id="quiz" class="panel section">
-      <div class="sectionHead"><div><h2>Quiz actif</h2><p>Le quiz actuel teste la méthode de travail et l’organisation du parcours, sans inventer de données médicales absentes du dépôt.</p></div></div>
-      <div class="quizWrap" id="quizWrap"></div>
-    </section>
-  </main>
-
-  <footer class="shell">Kiné PGA — application de révision. Les données de progression restent dans le navigateur.</footer>
-</div>
-
-<script>
-const modules = [
-  {id:1,title:"Module 1",subtitle:"Introduction",audio:"audios/module_1.mp3",video:null},
-  {id:2,title:"Module 2",subtitle:"Le corps humain et les os",audio:"audios/module_2.mp3",video:null},
-  {id:3,title:"Module 3",subtitle:"Les articulations",audio:"audios/module_3.mp3",video:"videos/Video_Module_3_avec_voix.mp4"},
-  {id:4,title:"Module 4",subtitle:"Les muscles",audio:"audios/module_4.mp3",video:"videos/Video_Module_4_avec_voix.mp4"},
-  {id:5,title:"Module 5",subtitle:"Joint by Joint",audio:"audios/module_5.mp3",video:"videos/Video_Module_5_avec_voix.mp4"},
-  {id:6,title:"Module 6",subtitle:"Différences entre golfeurs",audio:"audios/module_6.mp3",video:null}
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiné PGA — Parcours pédagogique</title>
+<style>
+:root{--ink:#132c34;--teal:#087d75;--muted:#5b6a72;--bg:#eef5f4;--line:#d7e5e2;--white:#fff}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+header{background:linear-gradient(125deg,#07574f,#08988d);color:#fff;padding:26px max(18px,calc((100vw - 1040px)/2))}
+header h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}header p{margin:0;opacity:.95}
+.wrap{max-width:1040px;margin:24px auto;padding:0 16px}.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button,select{font:inherit}button{background:var(--teal);color:#fff;border:0;padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:650}
+button.secondary{background:#e0ebe9;color:#144e49}button.active{outline:3px solid #9bd4c8}
+button:focus-visible,textarea:focus-visible{outline:3px solid #efb668}main>section{display:none}main>section.current{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 2px 8px #0a363609}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.modcard{cursor:pointer}.modcard:hover{border-color:var(--teal)}.muted{color:var(--muted)}.tag{display:inline-block;background:#d7efe9;color:#075d55;font-size:12px;border-radius:30px;padding:5px 10px}
+audio,video{width:100%;margin:14px 0}textarea{width:100%;min-height:115px;border:1px solid #adcac5;border-radius:9px;padding:12px;font:inherit;resize:vertical;margin:10px 0}
+.answer{background:#e8f5f0;border-left:4px solid #13816e;padding:14px;margin:10px 0;white-space:pre-wrap}.hidden{display:none}
+.pill{background:#e7f2f0;border-radius:6px;padding:4px 9px;font-size:13px}.question{font-weight:700}
+.slide{background:linear-gradient(125deg,#e6f5ef,#f8fcfb);border:1px solid #b3d5cf;border-radius:12px;min-height:185px;padding:24px}
+.slide h3{font-size:clamp(22px,3vw,29px);margin:12px 0}.slide p{font-size:18px;line-height:1.6}
+.diagram{margin:14px 0;padding:12px;border-radius:10px;background:#f7faf9;border:1px solid #d3e2e0}
+.diagram svg{width:100%;max-height:290px}.diagram text{font-family:Arial,sans-serif;font-size:16px;fill:#183d3c}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+select{padding:8px;border:1px solid #a9c7c1;border-radius:7px;background:white}
+footer{padding:26px;text-align:center;color:#526a65;font-size:13px}
+small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9px}
+@media(max-width:650px){.card{padding:16px}.wrap{margin:10px auto}.slide{padding:16px}header{padding:23px 18px}}
+</style>
+</head><body>
+<header><h1>Kiné • Préparation physique et golf</h1><p>6 modules • ta voix originale • fiches visuelles • 24 questions ouvertes • examen blanc</p></header>
+<div class="wrap"><nav class="tabs" aria-label="Navigation">
+<button id="tab-modules" onclick="showTab('modules')">6 modules</button>
+<button id="tab-practice" onclick="showTab('practice')">Questions ouvertes</button>
+<button id="tab-exam" onclick="showTab('exam')">Examen blanc</button>
+<button id="tab-progress" onclick="showTab('progress')">Progression</button>
+</nav>
+<main>
+<section id="modules" class="current"><p class="muted">Écoute les modules, puis consulte les fiches de synthèse. Les longues transcriptions ne sont plus affichées. Les exercices et leurs corrigés restent accessibles à la demande.</p>
+<div id="module-list" class="grid"></div><div id="module-detail"></div></section>
+<section id="practice"><div class="card"><h2>Questions ouvertes avec corrigés</h2><p>Réponds sans notes. Clique ensuite sur « Afficher la réponse » : le corrigé n'apparaît que sur demande.</p>
+<label>Choisir un module : <select id="filter" onchange="renderQuestions()"><option value="all">Tous les modules</option></select></label>
+<button class="secondary" onclick="onlyErrors()">Réviser les questions à revoir</button></div><div id="question-list"></div></section>
+<section id="exam"><div class="card"><h2>Examen blanc — 12 questions ouvertes</h2><p>Entraînement non officiel. Réponds d'abord par écrit, sans aide, puis affiche les corrections.</p></div><div id="exam-list"></div></section>
+<section id="progress"><div class="card"><h2>Suivi des acquis</h2><p class="muted">0 = à revoir ; 1 = partiel ; 2 = maîtrisé. Le suivi est enregistré sur cet appareil uniquement.</p><div id="stats"></div><div class="actions"><button onclick="exportProgress()">Exporter ma progression</button><button class="secondary" onclick="resetProgress()">Effacer les réponses sur cet appareil</button></div></div></section>
+</main>
+<section class="card"><h3>Sources et limites</h3><p>Référence principale : syllabus <i>Préparation physique et golf</i>, Emmanuel Spies, pages 3 à 23. Les questions d'entraînement sont reformulées à partir de ce support. Les exemples et interprétations pédagogiques ne sont pas des questions officiellement confirmées.</p><p class="muted">Les trois MP4 commentés des modules 3 à 5 ne sont pas encore hébergés dans le dépôt. Les schémas de synthèse sont consultables ici, avec les enregistrements audio séparés ; il ne s'agit pas des vidéos originales.</p></section>
+</div><footer>Parcours pédagogique Kiné PGA • version restaurée • le cours audio reste accessible sans écran</footer>
+<script src="questions.js"></script><script>
+const modules=[
+{n:1,title:"Introduction : pourquoi préparer le corps du golfeur ?",pages:"3–6",objective:"Les quatre objectifs et les quatre chiffres du swing."},
+{n:2,title:"Le corps humain et les os",pages:"7–10",objective:"Les systèmes du corps et les cinq rôles des os."},
+{n:3,title:"Les articulations",pages:"11–14",objective:"Cartilage, capsule, ligament, tendon et fibrocartilages."},
+{n:4,title:"Les muscles",pages:"15–19",objective:"Types, structure, propriétés et fibres musculaires."},
+{n:5,title:"Joint by Joint",pages:"20–21",objective:"Mobilité, stabilité et contrôle du mouvement."},
+{n:6,title:"Sommes-nous tous pareils ?",pages:"22–23",objective:"Différences anatomiques et adaptation du coaching."}
 ];
-
-const flashData = [
-  ["Comment utiliser efficacement un module ?","1) Écouter ou revoir le média. 2) Fermer le support. 3) Reformuler de mémoire. 4) Vérifier. 5) Revenir plus tard sur ce qui n’était pas maîtrisé."],
-  ["Que faire si une notion paraît familière mais reste difficile à expliquer ?","La traiter comme non maîtrisée : tenter de l’expliquer sans support, identifier précisément le trou de mémoire, puis corriger seulement ce point."],
-  ["Pourquoi espacer les révisions ?","Parce qu’un rappel effectué après un délai oblige à reconstruire l’information et donne un meilleur signal de maîtrise qu’une relecture immédiate."],
-  ["Comment transformer un exemple en apprentissage actif ?","Avant de lire la solution, prédire l’analyse ou la conduite attendue, puis comparer le raisonnement étape par étape."],
-  ["Quel est le rôle du quiz ?","Détecter les lacunes, pas seulement produire un score. Une erreur utile doit conduire à revoir une notion précise."],
-  ["Quand considérer un module comme « vu » ?","Après l’avoir travaillé activement : média consulté, résumé reformulé de mémoire et au moins une auto-évaluation réalisée."]
-];
-
-const quiz = [
-  {q:"Quelle stratégie favorise le mieux la mémorisation active ?",choices:["Relire trois fois le même passage","Essayer de restituer le contenu sans regarder","Surligner toutes les phrases importantes","Écouter le cours en accéléré sans pause"],a:1,why:"La restitution sans support force le rappel actif et révèle immédiatement les lacunes."},
-  {q:"Après une erreur au quiz, quelle action est la plus utile ?",choices:["Recommencer immédiatement jusqu’à mémoriser la lettre","Ignorer l’erreur si le score global est bon","Identifier la notion précise qui a provoqué l’erreur et la retravailler","Lire toute la matière depuis le début"],a:2,why:"Une erreur est surtout un diagnostic : elle doit orienter une révision ciblée."},
-  {q:"Quel usage des exemples est le plus formateur ?",choices:["Lire directement la correction","Prédire la réponse avant de voir la correction","Mémoriser l’exemple mot pour mot","Éviter les exemples et rester sur la théorie"],a:1,why:"Prédire avant de vérifier transforme un exemple passif en exercice de raisonnement."},
-  {q:"Où sont enregistrées les données de progression de cette application ?",choices:["Sur un serveur externe","Dans GitHub","Dans le navigateur de cet appareil","Elles ne sont jamais enregistrées"],a:2,why:"La progression utilise le stockage local du navigateur et n’est pas synchronisée entre appareils."},
-  {q:"Quels modules disposent d’une vidéo prévue dans le dépôt ?",choices:["1, 2 et 3","2, 4 et 6","3, 4 et 5","Tous les modules"],a:2,why:"La structure du projet prévoit une vidéo narrée pour les modules 3, 4 et 5."}
-];
-
-let state = JSON.parse(localStorage.getItem("kinePgaState") || '{"done":[],"best":null,"sessions":0,"lastModule":1}');
-state.sessions = Math.max(1,state.sessions||0);
-localStorage.setItem("kinePgaState",JSON.stringify(state));
-let selectedModule = state.lastModule || 1;
-let qIndex = 0, qScore = 0, answered = false;
-
-function save(){ localStorage.setItem("kinePgaState",JSON.stringify(state)); updateProgress(); }
-function updateProgress(){
-  const pct = Math.round((state.done.length/modules.length)*100);
-  document.getElementById("progressPct").textContent=pct+"%";
-  document.getElementById("progressRing").style.background=`conic-gradient(var(--accent) ${pct}%, #19324b ${pct}%)`;
-  document.getElementById("doneCount").textContent=state.done.length+"/6";
-  document.getElementById("bestScore").textContent=state.best===null?"—":state.best+"%";
-  document.getElementById("streak").textContent=state.sessions;
+const slides={
+1:[["Objectifs du cours","Comprendre le corps ; faire le lien corps-swing ; évaluer les capacités de base ; appliquer quelques exercices correctifs."],["Caractéristiques du swing","Selon le syllabus : 69 muscles, 13 articulations, environ 1,5 seconde et trois plans de l’espace."]],
+2:[["Les trois systèmes","Système osseux, articulaire et musculaire : ils participent ensemble au mouvement."],["Les cinq fonctions des os","Soutenir ; protéger ; abriter la formation des cellules sanguines ; participer au métabolisme du calcium ; stocker les minéraux."],["Calcium : deux idées","Stockage = réserve minérale. Métabolisme = participation à l’équilibre du calcium, nécessaire notamment aux muscles et aux nerfs."]],
+3:[["Qu'est-ce qu'une articulation ?","Une zone d'union entre structures osseuses ou cartilagineuses. Les articulations synoviales permettent de nombreux mouvements."],["Cartilage articulaire","Il recouvre les surfaces osseuses articulaires ; il facilite le glissement et limite les frottements."],["Capsule articulaire","Enveloppe de l'articulation avec une partie fibreuse et une partie synoviale."],["Ligament et tendon","Ligament : unit les éléments d'une articulation. Tendon : transmet l'effort du muscle à l'os."],["Trois fibrocartilages","Labrum : hanche ou épaule ; ménisque : genou ; disque : articulation temporo-mandibulaire."]],
+4:[["Trois types de muscles","Lisse, cardiaque et squelettique. Le muscle squelettique produit ou contrôle les mouvements."],["Organisation du muscle","Muscle entier → faisceaux musculaires → fibres musculaires."],["Quatre propriétés","Contractilité : se contracter. Excitabilité : réagir. Extensibilité : s'étirer. Élasticité : revenir vers la longueur de repos."],["Fibres musculaires","Type I : plus endurantes. Type II : contraction plus rapide. Le tableau du syllabus distingue I, IIa et IIb."]],
+5:[["Mobilité et stabilité","Mobilité = amplitude possible du mouvement. Stabilité = contrôle d'une position ou d'un mouvement."],["Joint by Joint","Modèle de Cook et Boyle : certaines zones ont un besoin dominant de mobilité, d'autres de stabilité."],["Exemples","Hanche et thorax : plutôt mobilité ; genou et région lombaire : plutôt stabilité. Toutes les zones ont besoin de contrôle."],["Observer avant de conclure","Une limitation peut modifier le mouvement d'une autre zone ; un défaut de swing n'est pas nécessairement d'origine physique."]],
+6:[["Des anatomies différentes","Antéversion, rétroversion, profondeur de cavité et angle du col du fémur peuvent varier."],["Adapter le coaching","Ne pas imposer automatiquement à tous les golfeurs des amplitudes ou positions identiques. Observer et individualiser."]]
+};
+const exam=window.PGA_EXAM||[];
+const questions=(window.PGA_QUESTIONS||[]).map(a=>({n:a[0],mod:a[1],question:a[2],answer:a[3],rubric:a[4],page:a[5]}));
+const key="pga-kine-revision-restauree-v1";
+let store={};try{store=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+let currentModule=0,slideIndex=0;
+function save(){try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}}
+function showTab(id){document.querySelectorAll("main>section").forEach(x=>x.classList.toggle("current",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.id==="tab-"+id));window.scrollTo(0,0);if(id==="progress")renderStats()}
+function esc(s){return String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
+function renderModules(){document.getElementById("module-list").innerHTML=modules.map(m=>'<div class="card modcard" onclick="openModule('+m.n+')"><span class="tag">Module '+m.n+' • pages '+m.pages+'</span><h3>'+esc(m.title)+'</h3><p class="muted">'+esc(m.objective)+'</p><button>Ouvrir le module</button></div>').join("")}
+function diagram(n){
+ if(n===3)return '<div class="diagram"><svg viewBox="0 0 720 240" role="img" aria-label="Comparaison ligament et tendon"><rect width="720" height="240" fill="#f7faf9"/><text x="65" y="30" font-weight="bold">LIGAMENT : os à os</text><rect x="70" y="60" width="125" height="45" rx="18" fill="#e8dcc2" stroke="#c49e6c" stroke-width="3"/><rect x="250" y="60" width="125" height="45" rx="18" fill="#e8dcc2" stroke="#c49e6c" stroke-width="3"/><path d="M195 81 Q220 65 250 81" stroke="#3b9c9b" stroke-width="17" fill="none"/><text x="155" y="135" font-size="14">Ligament</text><text x="425" y="30" font-weight="bold">TENDON : muscle à os</text><ellipse cx="475" cy="81" rx="65" ry="29" fill="#d98c8d" stroke="#a8585c" stroke-width="3"/><path d="M535 81 L609 81" stroke="#e3b35c" stroke-width="17"/><rect x="609" y="61" width="90" height="40" rx="14" fill="#e8dcc2" stroke="#c49e6c" stroke-width="3"/><text x="522" y="134" font-size="14">Tendon</text><text x="80" y="206" font-size="14">Deux structures différentes, deux fonctions différentes.</text></svg></div>';
+ if(n===4)return '<div class="diagram"><svg viewBox="0 0 720 215" role="img" aria-label="Organisation d’un muscle en faisceaux puis fibres"><rect width="720" height="215" fill="#f7faf9"/><ellipse cx="130" cy="104" rx="88" ry="49" fill="#d88a88" stroke="#a95354" stroke-width="3"/><path d="M215 103 L272 103" stroke="#297f79" stroke-width="4"/><text x="88" y="36">Muscle</text><rect x="290" y="67" width="155" height="76" rx="30" fill="#eaa6a6" stroke="#a95354" stroke-width="3"/><path d="M310 86 H420 M310 104 H420 M310 122 H420" stroke="#b65858" stroke-width="5"/><text x="331" y="36">Faisceau</text><path d="M455 103 L518 103" stroke="#297f79" stroke-width="4"/><rect x="534" y="87" width="143" height="33" rx="16" fill="#f4b5b5" stroke="#a95354" stroke-width="3"/><text x="556" y="36">Fibre</text><text x="113" y="191">Du plus grand au plus petit</text></svg></div>';
+ if(n===5)return '<div class="diagram"><svg viewBox="0 0 720 180" role="img" aria-label="Mobilité et stabilité"><rect width="720" height="180" fill="#f7faf9"/><rect x="34" y="35" width="300" height="112" rx="14" fill="#d9eee9"/><rect x="386" y="35" width="300" height="112" rx="14" fill="#e4ebf5"/><text x="117" y="76" font-weight="bold">MOBILITÉ</text><text x="102" y="112">Pouvoir bouger</text><text x="479" y="76" font-weight="bold">STABILITÉ</text><text x="473" y="112">Savoir contrôler</text></svg></div>';
+ return "";
 }
-function setView(id){
-  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));
-  document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
-  window.scrollTo({top:0,behavior:"smooth"});
-  if(id==="study") renderLesson();
-  if(id==="quiz") renderQuiz();
+function showSlide(i){
+ const set=slides[currentModule]||[];
+ slideIndex=Math.max(0,Math.min(set.length-1,i));
+ const v=set[slideIndex];if(!v)return;
+ document.getElementById("slide-view").innerHTML='<span class="tag">Diapositive '+(slideIndex+1)+' / '+set.length+'</span><h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p>';
 }
-document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setView(b.dataset.go));
-
-function renderModules(){
-  const box=document.getElementById("moduleGrid");
-  box.innerHTML=modules.map(m=>`
-    <div class="card module ${state.done.includes(m.id)?"done":""}">
-      <div class="moduleTop"><span class="pill status">${state.done.includes(m.id)?"✓ Vu":"À travailler"}</span><span class="pill mediaPill">${m.video?"Audio + vidéo":"Audio"}</span></div>
-      <h3>${m.title}</h3><p>${m.subtitle}. Écoute le cours et consulte les fiches visuelles de synthèse.</p>
-      <div class="moduleActions"><button class="primary" onclick="openModule(${m.id})">Ouvrir</button><button class="ghost" onclick="toggleDone(${m.id})">${state.done.includes(m.id)?"Marquer à revoir":"Marquer comme vu"}</button></div>
-    </div>`).join("");
+function syncSlide(a){if(!Number.isFinite(a.duration)||a.duration<=0)return;const len=(slides[currentModule]||[]).length;const next=Math.min(len-1,Math.floor(a.currentTime/a.duration*len));if(next!==slideIndex)showSlide(next)}
+function openModule(n){
+ const prev=document.getElementById("moduleAudio");if(prev)prev.pause();
+ currentModule=n;
+ const m=modules.find(x=>x.n===n),qCount=questions.filter(q=>q.mod===n).length;
+ document.getElementById("module-detail").innerHTML='<div class="card"><h2>Module '+n+' — '+esc(m.title)+'</h2><span class="tag">Syllabus pages '+m.pages+'</span><h3>🎧 Écouter le cours</h3><p>Enregistrement personnel disponible sans transcription affichée.</p><audio controls preload="metadata" id="moduleAudio" src="audios/module_'+n+'.mp3" ontimeupdate="syncSlide(this)" onseeked="syncSlide(this)"></audio>'+
+ '<hr><h3>Fiches visuelles complémentaires</h3><p class="muted">Les fiches suivent approximativement les étapes de l’audio. Consultation conseillée à l’arrêt, pas à vélo.</p><div id="slide-view" class="slide"></div>'+diagram(n)+
+ '<div class="actions"><button class="secondary" onclick="showSlide(slideIndex-1)">← Précédente</button><button class="secondary" onclick="showSlide(slideIndex+1)">Suivante →</button></div>'+
+ ((n>=3&&n<=5)?'<p class="status">Les MP4 originaux avec voix ne sont pas encore hébergés ici. Les illustrations ci-dessus remplacent provisoirement leur affichage ; ta voix reste disponible dans le lecteur audio.</p>':'')+
+ '<hr><h3>Vérifier ses acquis</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">Faire les questions du module '+n+'</button></div>';
+ slideIndex=0;showSlide(0);document.getElementById("module-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function openModule(id){selectedModule=id;state.lastModule=id;save();setView("study")}
-function toggleDone(id){
-  state.done=state.done.includes(id)?state.done.filter(x=>x!==id):[...state.done,id].sort();
-  save();renderModules();renderLesson();
+function startModuleQuestions(n){document.getElementById("filter").value=String(n);showTab("practice");renderQuestions()}
+function card(q,prefix){
+ const id=prefix+q.n,val=store[id]||{},sel=val.grade;
+ return '<article class="card"><span class="tag">Module '+q.mod+' • syllabus p. '+q.page+'</span><p class="question">'+q.n+'. '+esc(q.question)+'</p>'+
+ '<textarea aria-label="Réponse à la question '+q.n+'" placeholder="Écris ta réponse sans regarder le cours…" oninput="writeAnswer(\''+id+'\',this.value)">'+esc(val.text||"")+'</textarea>'+
+ '<div class="actions"><button class="secondary" onclick="toggleAnswer(\'ans'+id+'\')">Afficher / masquer le corrigé</button><label>Maîtrise <select onchange="grade(\''+id+'\',this.value)"><option value="" '+(sel==null?'selected':'')+'>Non évaluée</option><option value="0" '+(sel===0?'selected':'')+'>0 · À revoir</option><option value="1" '+(sel===1?'selected':'')+'>1 · Partiel</option><option value="2" '+(sel===2?'selected':'')+'>2 · Maîtrisé</option></select></label></div>'+
+ '<div class="answer hidden" id="ans'+id+'"><b>Réponse attendue</b><p>'+esc(q.answer)+'</p><small><b>Critères :</b> '+esc(q.rubric)+'</small></div></article>';
 }
-function renderLessonList(){
-  document.getElementById("lessonList").innerHTML=modules.map(m=>`<button class="lessonBtn ${m.id===selectedModule?"active":""}" onclick="openLesson(${m.id})"><b>${m.title}</b><small>${m.subtitle}</small></button>`).join("");
+function toggleAnswer(id){document.getElementById(id).classList.toggle("hidden")}
+function writeAnswer(id,v){store[id]=Object.assign({},store[id],{text:v});save()}
+function grade(id,value){store[id]=Object.assign({},store[id],{grade:value===""?null:Number(value)});save()}
+function renderQuestions(onlyMistakes){
+ const filter=document.getElementById("filter").value;
+ const qs=questions.filter(q=>(filter==="all"||q.mod===Number(filter))&&(!onlyMistakes||(store["q"+q.n]||{}).grade!==2));
+ document.getElementById("question-list").innerHTML=qs.length?qs.map(q=>card(q,"q")).join(""):'<div class="card">Aucune question à afficher.</div>';
 }
-function openLesson(id){selectedModule=id;state.lastModule=id;save();renderLesson();}
-const slides={"1":[["Les quatre objectifs","Comprendre le corps ; relier le corps au swing ; évaluer le golfeur ; proposer quelques exercices correctifs."],["Les chiffres du swing","69 muscles ; 13 articulations ; environ 1,5 seconde ; 3 plans de l’espace, selon le syllabus."]],"2":[["Les trois systèmes","Système osseux, système articulaire, système musculaire."],["Les cinq rôles des os","Soutenir ; protéger ; former des cellules sanguines ; participer à l’équilibre du calcium ; stocker des minéraux."]],"3":[["Les articulations","Des jonctions entre structures osseuses ou cartilagineuses."],["Le cartilage articulaire","Il recouvre les surfaces osseuses articulaires et permet de réduire les frottements."],["La capsule articulaire","Une enveloppe autour de l’articulation, comprenant une partie fibreuse et une partie synoviale."],["Ligament et tendon","Le ligament relie des éléments osseux ; le tendon relie un muscle à un os."],["Les fibrocartilages","Labrum : hanche ou épaule ; ménisque : genou ; disque : articulation temporo-mandibulaire."],["Révision","Expliquer sans support la différence entre ligament et tendon, puis citer les éléments d’une articulation synoviale."]],"4":[["Les trois types de muscles","Muscle lisse, muscle cardiaque et muscle squelettique."],["Muscle squelettique","Il permet de mobiliser et de stabiliser les articulations par l’intermédiaire des tendons."],["Organisation interne","Muscle entier → faisceaux musculaires → fibres ; avec tissus conjonctifs, vaisseaux et nerfs."],["Quatre propriétés","Contractilité, excitabilité, extensibilité et élasticité."],["Fibres lentes et rapides","Les fibres de type I sont plutôt endurantes ; les fibres de type II sont plus rapides."],["Application au golf","Stabiliser le corps, contrôler le mouvement et produire de la vitesse nécessitent l’action musculaire."]],"5":[["Mobilité et stabilité","Mobilité : amplitude du mouvement. Stabilité : capacité de contrôle."],["Joint by Joint","Un modèle qui décrit des besoins dominants de mobilité ou de stabilité selon les régions du corps."],["Exemples du modèle","Cheville et hanche : mobilité ; genou et lombaires : stabilité ; thorax : mobilité."],["Dissociation","Faire bouger une zone tout en maintenant une autre zone suffisamment contrôlée."],["Compensation possible","Une restriction de mouvement peut modifier l’effort demandé aux zones voisines ; il faut vérifier et ne pas présumer."],["Lien avec le coach","Observer, tester, comprendre puis adapter : un défaut technique n’est pas toujours physique."]],"6":[["Tous les golfeurs sont différents","Les caractéristiques anatomiques, les capacités musculaires et les amplitudes varient entre individus."],["Conséquence pour le coach","Observer les possibilités réelles du joueur avant d’imposer une amplitude ou une position identique à tous."]]};
-function displaySlide(i){
-  const m=modules.find(x=>x.id===selectedModule), items=slides[m.id]||[];
-  if(!items.length)return;
-  window.currentSlideIndex=Math.max(0,Math.min(items.length-1,i));
-  const v=items[window.currentSlideIndex], el=document.getElementById("slideDisplay");
-  if(el){el.innerHTML="<small style='color:#65e6c4'>DIAPOSITIVE "+(window.currentSlideIndex+1)+" / "+items.length+"</small><h3 style='font-size:1.9rem;margin:18px 0'>"+v[0]+"</h3><p style='font-size:1.25rem;line-height:1.7'>"+v[1]+"</p>";}
-}
-function updateSlideByTime(el){
-  const m=modules.find(x=>x.id===selectedModule),items=slides[m.id]||[];
-  if(!items.length||!Number.isFinite(el.duration)||el.duration<=0)return;
-  const i=Math.min(items.length-1,Math.floor(el.currentTime/el.duration*items.length));
-  if(i!==window.currentSlideIndex)displaySlide(i);
-}
-function renderLesson(){
-  renderLessonList();
-  const m=modules.find(x=>x.id===selectedModule);
-  document.getElementById("lessonContent").innerHTML=
-  '<div class="eyebrow"><span class="dot"></span> Module '+m.id+' / 6</div>'+
-  '<h2>'+m.title+' — '+m.subtitle+'</h2>'+
-  '<div class="lessonBlock"><h3>Enregistrement original</h3><p>Écoute la capsule avec ta voix. Les fiches ci-dessous servent à fixer les notions.</p>'+
-  '<audio id="lessonAudio" controls preload="metadata" src="'+m.audio+'" ontimeupdate="updateSlideByTime(this)" onseeked="updateSlideByTime(this)"></audio></div>'+
-  '<div class="lessonBlock"><h3>Fiches visuelles synchronisées</h3><p>Défilement approximatif par thèmes, non synchronisé mot à mot. À consulter à l’arrêt et jamais en roulant.</p>'+
-  '<div id="slideDisplay" style="min-height:250px;background:linear-gradient(120deg,#102b42,#14454b);border:1px solid #376070;border-radius:18px;padding:26px"></div>'+
-  '<div style="display:flex;justify-content:space-between;gap:12px;margin-top:12px"><button class="ghost" onclick="displaySlide(window.currentSlideIndex-1)">← Précédente</button><button class="ghost" onclick="displaySlide(window.currentSlideIndex+1)">Suivante →</button></div>'+
-  ((m.id>=3&&m.id<=5)?'<p class="muted" style="font-size:.9rem">Les anciennes animations MP4 avec voix n’ont pas encore été publiées sur GitHub. Ici, les fiches défilent avec l’audio déjà en ligne.</p>':'')+
-  '</div><div class="lessonBlock"><h3>Révision active</h3><p>Après l’écoute, restitue sans notes les définitions, distinctions et exemples principaux du module, puis vérifie tes réponses avec le syllabus.</p></div>'+
-  '<div class="lessonBlock"><button class="primary" onclick="toggleDone('+m.id+')">Marquer le module comme vu / à revoir</button></div>';
-  window.currentSlideIndex=0;displaySlide(0);
-}
-function renderCards(){
-  document.getElementById("flashcards").innerHTML=flashData.map((f,i)=>`<div class="card flash" onclick="this.classList.toggle('revealed')"><small>FICHE ${String(i+1).padStart(2,"0")}</small><div class="question"><b>${f[0]}</b><p class="muted">Clique pour révéler</p></div><div class="answer">${f[1]}</div></div>`).join("");
-}
-function renderQuiz(){
-  const wrap=document.getElementById("quizWrap");
-  if(qIndex>=quiz.length){
-    const pct=Math.round(qScore/quiz.length*100);
-    state.best=state.best===null?pct:Math.max(state.best,pct);save();
-    wrap.innerHTML=`<div class="card quizCard" style="text-align:center"><div class="eyebrow"><span class="dot"></span> Résultat</div><h3 style="font-size:2rem">Score : ${pct}%</h3><p class="muted">${qScore} bonne(s) réponse(s) sur ${quiz.length}. Utilise surtout les erreurs pour décider quoi revoir.</p><button class="primary" onclick="restartQuiz()">Recommencer</button></div>`;
-    return;
-  }
-  const q=quiz[qIndex];answered=false;
-  wrap.innerHTML=`<div class="card quizCard"><div class="qMeta"><span>Question ${qIndex+1}/${quiz.length}</span><span>Score ${qScore}</span></div><h3>${q.q}</h3><div class="choices">${q.choices.map((c,i)=>`<button class="choice" onclick="answerQuiz(${i},this)">${c}</button>`).join("")}</div><div class="feedback" id="feedback"></div><div class="quizFooter"><button class="primary" id="nextQ" style="display:none" onclick="nextQuiz()">Question suivante</button></div></div>`;
-}
-function answerQuiz(i,btn){
-  if(answered)return;answered=true;
-  const q=quiz[qIndex]; if(i===q.a)qScore++;
-  document.querySelectorAll(".choice").forEach((b,idx)=>{ if(idx===q.a)b.classList.add("correct"); else if(idx===i)b.classList.add("wrong"); b.disabled=true; });
-  const f=document.getElementById("feedback");f.style.display="block";f.innerHTML=(i===q.a?"<b>Correct.</b> ":"<b>À revoir.</b> ")+q.why;
-  document.getElementById("nextQ").style.display="inline-block";
-}
-function nextQuiz(){qIndex++;renderQuiz()}
-function restartQuiz(){qIndex=0;qScore=0;renderQuiz()}
-
-document.getElementById("continueBtn").onclick=()=>openModule(state.lastModule||1);
-renderModules();renderCards();updateProgress();
-</script>
-</body>
-</html>
+function onlyErrors(){document.getElementById("filter").value="all";renderQuestions(true)}
+function renderExam(){document.getElementById("exam-list").innerHTML=questions.filter(q=>exam.includes(q.n)).map(q=>card(q,"e")).join("")}
+function renderStats(){document.getElementById("stats").innerHTML=modules.map(m=>{const q=questions.filter(x=>x.mod===m.n);return '<p><b>Module '+m.n+'</b> : '+q.filter(x=>(store["q"+x.n]||{}).grade===2).length+' / '+q.length+' questions maîtrisées</p>'}).join("")}
+function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progression_kine_pga.json";a.click();URL.revokeObjectURL(a.href)}
+function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
+document.getElementById("filter").innerHTML+='<option value="1">Module 1</option><option value="2">Module 2</option><option value="3">Module 3</option><option value="4">Module 4</option><option value="5">Module 5</option><option value="6">Module 6</option>';
+renderModules();renderQuestions();renderExam();showTab("modules");
+</script></body></html>
