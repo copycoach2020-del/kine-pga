@@ -119,12 +119,12 @@
 
 <script>
 const modules = [
-  {id:1,title:"Module 1",subtitle:"Fondations du parcours",audio:"audios/module_1.mp3",video:null},
-  {id:2,title:"Module 2",subtitle:"Consolidation des notions",audio:"audios/module_2.mp3",video:null},
-  {id:3,title:"Module 3",subtitle:"Mise en application",audio:"audios/module_3.mp3",video:"videos/Video_Module_3_avec_voix.mp4"},
-  {id:4,title:"Module 4",subtitle:"Approfondissement",audio:"audios/module_4.mp3",video:"videos/Video_Module_4_avec_voix.mp4"},
-  {id:5,title:"Module 5",subtitle:"Intégration clinique",audio:"audios/module_5.mp3",video:"videos/Video_Module_5_avec_voix.mp4"},
-  {id:6,title:"Module 6",subtitle:"Synthèse et ancrage",audio:"audios/module_6.mp3",video:null}
+  {id:1,title:"Module 1",subtitle:"Introduction",audio:"audios/module_1.mp3",video:null},
+  {id:2,title:"Module 2",subtitle:"Le corps humain et les os",audio:"audios/module_2.mp3",video:null},
+  {id:3,title:"Module 3",subtitle:"Les articulations",audio:"audios/module_3.mp3",video:"videos/Video_Module_3_avec_voix.mp4"},
+  {id:4,title:"Module 4",subtitle:"Les muscles",audio:"audios/module_4.mp3",video:"videos/Video_Module_4_avec_voix.mp4"},
+  {id:5,title:"Module 5",subtitle:"Joint by Joint",audio:"audios/module_5.mp3",video:"videos/Video_Module_5_avec_voix.mp4"},
+  {id:6,title:"Module 6",subtitle:"Différences entre golfeurs",audio:"audios/module_6.mp3",video:null}
 ];
 
 const flashData = [
@@ -174,7 +174,7 @@ function renderModules(){
   box.innerHTML=modules.map(m=>`
     <div class="card module ${state.done.includes(m.id)?"done":""}">
       <div class="moduleTop"><span class="pill status">${state.done.includes(m.id)?"✓ Vu":"À travailler"}</span><span class="pill mediaPill">${m.video?"Audio + vidéo":"Audio"}</span></div>
-      <h3>${m.title}</h3><p>${m.subtitle}. Le contenu textuel exact sera injecté à partir du support source sans remplacer inutilement les éléments déjà disponibles à l’oral.</p>
+      <h3>${m.title}</h3><p>${m.subtitle}. Écoute le cours et consulte les fiches visuelles de synthèse.</p>
       <div class="moduleActions"><button class="primary" onclick="openModule(${m.id})">Ouvrir</button><button class="ghost" onclick="toggleDone(${m.id})">${state.done.includes(m.id)?"Marquer à revoir":"Marquer comme vu"}</button></div>
     </div>`).join("");
 }
@@ -187,25 +187,35 @@ function renderLessonList(){
   document.getElementById("lessonList").innerHTML=modules.map(m=>`<button class="lessonBtn ${m.id===selectedModule?"active":""}" onclick="openLesson(${m.id})"><b>${m.title}</b><small>${m.subtitle}</small></button>`).join("");
 }
 function openLesson(id){selectedModule=id;state.lastModule=id;save();renderLesson();}
+const slides={"1":[["Les quatre objectifs","Comprendre le corps ; relier le corps au swing ; évaluer le golfeur ; proposer quelques exercices correctifs."],["Les chiffres du swing","69 muscles ; 13 articulations ; environ 1,5 seconde ; 3 plans de l’espace, selon le syllabus."]],"2":[["Les trois systèmes","Système osseux, système articulaire, système musculaire."],["Les cinq rôles des os","Soutenir ; protéger ; former des cellules sanguines ; participer à l’équilibre du calcium ; stocker des minéraux."]],"3":[["Les articulations","Des jonctions entre structures osseuses ou cartilagineuses."],["Le cartilage articulaire","Il recouvre les surfaces osseuses articulaires et permet de réduire les frottements."],["La capsule articulaire","Une enveloppe autour de l’articulation, comprenant une partie fibreuse et une partie synoviale."],["Ligament et tendon","Le ligament relie des éléments osseux ; le tendon relie un muscle à un os."],["Les fibrocartilages","Labrum : hanche ou épaule ; ménisque : genou ; disque : articulation temporo-mandibulaire."],["Révision","Expliquer sans support la différence entre ligament et tendon, puis citer les éléments d’une articulation synoviale."]],"4":[["Les trois types de muscles","Muscle lisse, muscle cardiaque et muscle squelettique."],["Muscle squelettique","Il permet de mobiliser et de stabiliser les articulations par l’intermédiaire des tendons."],["Organisation interne","Muscle entier → faisceaux musculaires → fibres ; avec tissus conjonctifs, vaisseaux et nerfs."],["Quatre propriétés","Contractilité, excitabilité, extensibilité et élasticité."],["Fibres lentes et rapides","Les fibres de type I sont plutôt endurantes ; les fibres de type II sont plus rapides."],["Application au golf","Stabiliser le corps, contrôler le mouvement et produire de la vitesse nécessitent l’action musculaire."]],"5":[["Mobilité et stabilité","Mobilité : amplitude du mouvement. Stabilité : capacité de contrôle."],["Joint by Joint","Un modèle qui décrit des besoins dominants de mobilité ou de stabilité selon les régions du corps."],["Exemples du modèle","Cheville et hanche : mobilité ; genou et lombaires : stabilité ; thorax : mobilité."],["Dissociation","Faire bouger une zone tout en maintenant une autre zone suffisamment contrôlée."],["Compensation possible","Une restriction de mouvement peut modifier l’effort demandé aux zones voisines ; il faut vérifier et ne pas présumer."],["Lien avec le coach","Observer, tester, comprendre puis adapter : un défaut technique n’est pas toujours physique."]],"6":[["Tous les golfeurs sont différents","Les caractéristiques anatomiques, les capacités musculaires et les amplitudes varient entre individus."],["Conséquence pour le coach","Observer les possibilités réelles du joueur avant d’imposer une amplitude ou une position identique à tous."]]};
+function displaySlide(i){
+  const m=modules.find(x=>x.id===selectedModule), items=slides[m.id]||[];
+  if(!items.length)return;
+  window.currentSlideIndex=Math.max(0,Math.min(items.length-1,i));
+  const v=items[window.currentSlideIndex], el=document.getElementById("slideDisplay");
+  if(el){el.innerHTML="<small style='color:#65e6c4'>DIAPOSITIVE "+(window.currentSlideIndex+1)+" / "+items.length+"</small><h3 style='font-size:1.9rem;margin:18px 0'>"+v[0]+"</h3><p style='font-size:1.25rem;line-height:1.7'>"+v[1]+"</p>";}
+}
+function updateSlideByTime(el){
+  const m=modules.find(x=>x.id===selectedModule),items=slides[m.id]||[];
+  if(!items.length||!Number.isFinite(el.duration)||el.duration<=0)return;
+  const i=Math.min(items.length-1,Math.floor(el.currentTime/el.duration*items.length));
+  if(i!==window.currentSlideIndex)displaySlide(i);
+}
 function renderLesson(){
   renderLessonList();
   const m=modules.find(x=>x.id===selectedModule);
-  const media = `
-    <div class="lessonBlock"><h3>Écoute du module</h3><p>Enregistrement original du module. Le lecteur apparaîtra dès que le fichier sera présent dans le dépôt.</p>
-      <audio controls preload="metadata" src="${m.audio}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></audio>
-      <div class="mediaMissing">Fichier audio pas encore publié dans le dépôt.</div>
-    </div>
-    ${m.video?`<div class="lessonBlock"><h3>Vidéo du module</h3><video controls preload="metadata" src="${m.video}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></video><div class="mediaMissing">Fichier vidéo pas encore publié dans le dépôt.</div></div>`:""}
-  `;
-  document.getElementById("lessonContent").innerHTML=`
-    <div class="eyebrow"><span class="dot"></span> Module ${m.id} / 6</div>
-    <h2>${m.title} — ${m.subtitle}</h2>
-    <div class="notice"><b>Contenu source non encore présent dans le dépôt.</b><br>Pour garantir la fiabilité du cours, cette version ne fabrique pas de notions médicales manquantes. Dès que le texte, les slides ou les médias du module sont ajoutés, cette zone peut être remplacée par une synthèse fidèle.</div>
-    ${media}
-    <div class="lessonBlock"><h3>Rappel actif — avant de revoir le support</h3><ul><li>Quels sont les 3 à 5 messages essentiels que tu peux restituer de mémoire ?</li><li>Quelle notion pourrais-tu expliquer à un patient ou à un collègue avec des mots simples ?</li><li>Quel point reste flou ou confus ? Note-le avant de vérifier.</li></ul></div>
-    <div class="lessonBlock"><h3>Exemple d’entraînement</h3><p>Choisis une notion de ce module et construis un mini-cas : situation initiale → information pertinente → décision ou explication attendue. Réponds d’abord sans support, puis confronte ta réponse au cours.</p></div>
-    <div class="lessonBlock"><button class="primary" onclick="toggleDone(${m.id})">${state.done.includes(m.id)?"✓ Module vu — cliquer pour remettre à revoir":"Marquer ce module comme vu"}</button></div>
-  `;
+  document.getElementById("lessonContent").innerHTML=
+  '<div class="eyebrow"><span class="dot"></span> Module '+m.id+' / 6</div>'+
+  '<h2>'+m.title+' — '+m.subtitle+'</h2>'+
+  '<div class="lessonBlock"><h3>Enregistrement original</h3><p>Écoute la capsule avec ta voix. Les fiches ci-dessous servent à fixer les notions.</p>'+
+  '<audio id="lessonAudio" controls preload="metadata" src="'+m.audio+'" ontimeupdate="updateSlideByTime(this)" onseeked="updateSlideByTime(this)"></audio></div>'+
+  '<div class="lessonBlock"><h3>Fiches visuelles synchronisées</h3><p>Défilement approximatif par thèmes, non synchronisé mot à mot. À consulter à l’arrêt et jamais en roulant.</p>'+
+  '<div id="slideDisplay" style="min-height:250px;background:linear-gradient(120deg,#102b42,#14454b);border:1px solid #376070;border-radius:18px;padding:26px"></div>'+
+  '<div style="display:flex;justify-content:space-between;gap:12px;margin-top:12px"><button class="ghost" onclick="displaySlide(window.currentSlideIndex-1)">← Précédente</button><button class="ghost" onclick="displaySlide(window.currentSlideIndex+1)">Suivante →</button></div>'+
+  ((m.id>=3&&m.id<=5)?'<p class="muted" style="font-size:.9rem">Les anciennes animations MP4 avec voix n’ont pas encore été publiées sur GitHub. Ici, les fiches défilent avec l’audio déjà en ligne.</p>':'')+
+  '</div><div class="lessonBlock"><h3>Révision active</h3><p>Après l’écoute, restitue sans notes les définitions, distinctions et exemples principaux du module, puis vérifie tes réponses avec le syllabus.</p></div>'+
+  '<div class="lessonBlock"><button class="primary" onclick="toggleDone('+m.id+')">Marquer le module comme vu / à revoir</button></div>';
+  window.currentSlideIndex=0;displaySlide(0);
 }
 function renderCards(){
   document.getElementById("flashcards").innerHTML=flashData.map((f,i)=>`<div class="card flash" onclick="this.classList.toggle('revealed')"><small>FICHE ${String(i+1).padStart(2,"0")}</small><div class="question"><b>${f[0]}</b><p class="muted">Clique pour révéler</p></div><div class="answer">${f[1]}</div></div>`).join("");
