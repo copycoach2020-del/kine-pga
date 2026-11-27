@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#07111f" />
+  <title>Kiné PGA — Studio de révision</title>
+  <meta name="description" content="Application de révision du parcours Kiné PGA : modules, médias, mémorisation active, quiz et progression." />
+  <style>
+    :root{
+      --bg:#07111f;--panel:#0d1b2d;--panel2:#11243a;--text:#eef7ff;--muted:#9cb1c7;
+      --accent:#65e6c4;--accent2:#79a8ff;--warn:#ffd37a;--danger:#ff8f9b;--line:#213750;
+      --shadow:0 20px 60px rgba(0,0,0,.28);--radius:22px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
+      radial-gradient(circle at 85% 5%,rgba(121,168,255,.18),transparent 28%),
+      radial-gradient(circle at 5% 20%,rgba(101,230,196,.12),transparent 25%),var(--bg);color:var(--text)}
+    button,input{font:inherit} button{cursor:pointer}
+    .app{min-height:100vh}.shell{max-width:1220px;margin:auto;padding:24px}
+    .topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:rgba(7,17,31,.78);border-bottom:1px solid rgba(255,255,255,.06)}
+    .topbar .shell{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#07111f;font-weight:900;box-shadow:0 10px 30px rgba(101,230,196,.2)}
+    .brand small{display:block;font-weight:600;color:var(--muted);letter-spacing:0}
+    nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.navbtn,.ghost,.primary,.choice{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);border-radius:13px;padding:10px 14px}
+    .navbtn.active,.navbtn:hover,.ghost:hover{border-color:#3a5a7f;background:rgba(121,168,255,.08)}
+    .hero{padding:62px 0 28px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:stretch}
+    .heroCard,.card{background:linear-gradient(180deg,rgba(17,36,58,.94),rgba(13,27,45,.94));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .heroCard{padding:38px;position:relative;overflow:hidden}.heroCard:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,rgba(101,230,196,.16),rgba(121,168,255,.1));right:-90px;top:-80px;filter:blur(2px)}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--accent);font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em}.dot{width:8px;height:8px;border-radius:99px;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+    h1{font-size:clamp(2.4rem,5vw,4.7rem);line-height:.96;letter-spacing:-.055em;margin:16px 0 18px;max-width:820px}
+    .lead{font-size:1.08rem;color:#c4d5e6;line-height:1.7;max-width:760px}.heroActions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+    .primary{border:0;background:linear-gradient(135deg,var(--accent),#5ed5ff);color:#05121d;font-weight:850;padding:13px 18px;box-shadow:0 12px 28px rgba(101,230,196,.18)}
+    .progressCard{padding:28px;display:flex;flex-direction:column;justify-content:space-between}.ring{width:145px;height:145px;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 0%,#19324b 0);position:relative}
+    .ring:after{content:"";position:absolute;inset:14px;border-radius:50%;background:#0d1b2d}.ring span{position:relative;z-index:1;font-weight:900;font-size:1.7rem}.muted{color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat{padding:14px;border-radius:16px;background:#0a1726;border:1px solid var(--line)}.stat b{display:block;font-size:1.2rem}.stat small{color:var(--muted)}
+    .section{padding:28px 0 42px}.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.sectionHead h2{font-size:1.8rem;letter-spacing:-.03em;margin:0}.sectionHead p{margin:5px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.module{padding:22px;display:flex;flex-direction:column;min-height:270px}.moduleTop{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{padding:6px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.78rem}.mediaPill{color:var(--accent);border-color:rgba(101,230,196,.25)}
+    .module h3{font-size:1.35rem;margin:22px 0 8px}.module p{color:#afc2d5;line-height:1.55;margin:0}.moduleActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:20px}.module .primary,.module .ghost{padding:9px 12px;font-size:.9rem}
+    .done{outline:1px solid rgba(101,230,196,.45)}.done .pill.status{color:var(--accent)}
+    .panel{display:none}.panel.active{display:block}
+    .studyLayout{display:grid;grid-template-columns:310px 1fr;gap:18px}.side{padding:16px;height:max-content;position:sticky;top:88px}.lessonList{display:grid;gap:8px}.lessonBtn{width:100%;text-align:left;padding:13px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--text)}.lessonBtn:hover,.lessonBtn.active{background:#122943;border-color:#294663}.lessonBtn small{display:block;color:var(--muted);margin-top:4px}
+    .lesson{padding:28px}.lesson h2{font-size:2rem;margin:6px 0 12px}.notice{border:1px solid rgba(255,211,122,.28);background:rgba(255,211,122,.07);padding:15px 16px;border-radius:15px;color:#ffe6ad;line-height:1.55}.lessonBlock{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.lessonBlock h3{margin:0 0 10px}.lessonBlock p,.lessonBlock li{line-height:1.65;color:#c5d5e4}
+    audio,video{width:100%;margin-top:12px;border-radius:14px;background:#050b13}.mediaMissing{display:none;color:var(--warn);font-size:.9rem;margin-top:8px}
+    .flashcards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.flash{min-height:220px;padding:24px;display:flex;flex-direction:column;justify-content:center;transition:.2s;cursor:pointer}.flash:hover{transform:translateY(-2px)}.flash .answer{display:none;color:#dbe9f5;line-height:1.6}.flash.revealed .question{display:none}.flash.revealed .answer{display:block}.flash small{color:var(--accent);font-weight:800;margin-bottom:12px}
+    .quizWrap{max-width:820px;margin:auto}.quizCard{padding:30px}.qMeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}.quizCard h3{font-size:1.5rem;line-height:1.35}.choices{display:grid;gap:11px;margin-top:22px}.choice{text-align:left;padding:14px 16px}.choice:hover{border-color:#4b7097}.choice.correct{border-color:var(--accent);background:rgba(101,230,196,.1)}.choice.wrong{border-color:var(--danger);background:rgba(255,143,155,.09)}.feedback{margin-top:18px;display:none;padding:14px;border-radius:14px;background:#0a1726;line-height:1.5}.quizFooter{display:flex;justify-content:flex-end;margin-top:18px}
+    .empty{padding:26px;text-align:center;color:var(--muted)}
+    footer{padding:45px 0 55px;color:#7f96ad;font-size:.88rem;text-align:center}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.studyLayout{grid-template-columns:1fr}.side{position:static}.flashcards{grid-template-columns:1fr}}
+    @media(max-width:620px){.shell{padding-left:16px;padding-right:16px}.topbar .shell{align-items:flex-start}.brand small{display:none}nav{gap:5px}.navbtn{padding:8px 10px;font-size:.82rem}.hero{padding-top:36px}.heroCard{padding:25px}.progressCard{padding:22px}.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.lesson{padding:21px}.quizCard{padding:22px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="shell">
+      <div class="brand"><div class="logo">K</div><div>Kiné PGA<small>Studio de révision</small></div></div>
+      <nav>
+        <button class="navbtn active" data-view="home">Accueil</button>
+        <button class="navbtn" data-view="study">Cours</button>
+        <button class="navbtn" data-view="cards">Fiches</button>
+        <button class="navbtn" data-view="quiz">Quiz</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="home" class="panel active">
+      <div class="hero">
+        <div class="heroCard">
+          <div class="eyebrow"><span class="dot"></span> Parcours pédagogique interactif</div>
+          <h1>Comprendre. Retenir. Réutiliser.</h1>
+          <p class="lead">Un espace de révision conçu autour des 6 modules Kiné PGA. Écoute les enregistrements, revois les points clés, teste-toi sans regarder la réponse et mesure ta progression directement dans ton navigateur.</p>
+          <div class="heroActions">
+            <button class="primary" id="continueBtn">Continuer ma révision</button>
+            <button class="ghost" data-go="quiz">Lancer un quiz</button>
+          </div>
+        </div>
+        <div class="heroCard progressCard">
+          <div>
+            <div class="ring" id="progressRing"><span id="progressPct">0%</span></div>
+            <div style="text-align:center;margin-top:15px"><b>Progression du parcours</b><div class="muted" style="margin-top:5px">Enregistrée localement sur cet appareil</div></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b id="doneCount">0/6</b><small>modules vus</small></div>
+            <div class="stat"><b id="bestScore">—</b><small>meilleur quiz</small></div>
+            <div class="stat"><b id="streak">0</b><small>sessions</small></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="sectionHead"><div><h2>Les 6 modules</h2><p>Chaque module combine révision active et média original lorsqu’il est disponible.</p></div></div>
+        <div class="grid" id="moduleGrid"></div>
+      </section>
+    </section>
+
+    <section id="study" class="panel section">
+      <div class="sectionHead"><div><h2>Mode cours</h2><p>Un module à la fois, avec rappel actif et support multimédia.</p></div></div>
+      <div class="studyLayout">
+        <aside class="card side"><div class="lessonList" id="lessonList"></div></aside>
+        <article class="card lesson" id="lessonContent"></article>
+      </div>
+    </section>
+
+    <section id="cards" class="panel section">
+      <div class="sectionHead"><div><h2>Fiches de mémorisation</h2><p>Clique sur une carte pour révéler la réponse. Les cartes factuelles seront enrichies dès que le support du cours sera ajouté.</p></div></div>
+      <div class="flashcards" id="flashcards"></div>
+    </section>
+
+    <section id="quiz" class="panel section">
+      <div class="sectionHead"><div><h2>Quiz actif</h2><p>Le quiz actuel teste la méthode de travail et l’organisation du parcours, sans inventer de données médicales absentes du dépôt.</p></div></div>
+      <div class="quizWrap" id="quizWrap"></div>
+    </section>
+  </main>
+
+  <footer class="shell">Kiné PGA — application de révision. Les données de progression restent dans le navigateur.</footer>
+</div>
+
+<script>
+const modules = [
+  {id:1,title:"Module 1",subtitle:"Fondations du parcours",audio:"audios/module_1.mp3",video:null},
+  {id:2,title:"Module 2",subtitle:"Consolidation des notions",audio:"audios/module_2.mp3",video:null},
+  {id:3,title:"Module 3",subtitle:"Mise en application",audio:"audios/module_3.mp3",video:"videos/Video_Module_3_avec_voix.mp4"},
+  {id:4,title:"Module 4",subtitle:"Approfondissement",audio:"audios/module_4.mp3",video:"videos/Video_Module_4_avec_voix.mp4"},
+  {id:5,title:"Module 5",subtitle:"Intégration clinique",audio:"audios/module_5.mp3",video:"videos/Video_Module_5_avec_voix.mp4"},
+  {id:6,title:"Module 6",subtitle:"Synthèse et ancrage",audio:"audios/module_6.mp3",video:null}
+];
+
+const flashData = [
+  ["Comment utiliser efficacement un module ?","1) Écouter ou revoir le média. 2) Fermer le support. 3) Reformuler de mémoire. 4) Vérifier. 5) Revenir plus tard sur ce qui n’était pas maîtrisé."],
+  ["Que faire si une notion paraît familière mais reste difficile à expliquer ?","La traiter comme non maîtrisée : tenter de l’expliquer sans support, identifier précisément le trou de mémoire, puis corriger seulement ce point."],
+  ["Pourquoi espacer les révisions ?","Parce qu’un rappel effectué après un délai oblige à reconstruire l’information et donne un meilleur signal de maîtrise qu’une relecture immédiate."],
+  ["Comment transformer un exemple en apprentissage actif ?","Avant de lire la solution, prédire l’analyse ou la conduite attendue, puis comparer le raisonnement étape par étape."],
+  ["Quel est le rôle du quiz ?","Détecter les lacunes, pas seulement produire un score. Une erreur utile doit conduire à revoir une notion précise."],
+  ["Quand considérer un module comme « vu » ?","Après l’avoir travaillé activement : média consulté, résumé reformulé de mémoire et au moins une auto-évaluation réalisée."]
+];
+
+const quiz = [
+  {q:"Quelle stratégie favorise le mieux la mémorisation active ?",choices:["Relire trois fois le même passage","Essayer de restituer le contenu sans regarder","Surligner toutes les phrases importantes","Écouter le cours en accéléré sans pause"],a:1,why:"La restitution sans support force le rappel actif et révèle immédiatement les lacunes."},
+  {q:"Après une erreur au quiz, quelle action est la plus utile ?",choices:["Recommencer immédiatement jusqu’à mémoriser la lettre","Ignorer l’erreur si le score global est bon","Identifier la notion précise qui a provoqué l’erreur et la retravailler","Lire toute la matière depuis le début"],a:2,why:"Une erreur est surtout un diagnostic : elle doit orienter une révision ciblée."},
+  {q:"Quel usage des exemples est le plus formateur ?",choices:["Lire directement la correction","Prédire la réponse avant de voir la correction","Mémoriser l’exemple mot pour mot","Éviter les exemples et rester sur la théorie"],a:1,why:"Prédire avant de vérifier transforme un exemple passif en exercice de raisonnement."},
+  {q:"Où sont enregistrées les données de progression de cette application ?",choices:["Sur un serveur externe","Dans GitHub","Dans le navigateur de cet appareil","Elles ne sont jamais enregistrées"],a:2,why:"La progression utilise le stockage local du navigateur et n’est pas synchronisée entre appareils."},
+  {q:"Quels modules disposent d’une vidéo prévue dans le dépôt ?",choices:["1, 2 et 3","2, 4 et 6","3, 4 et 5","Tous les modules"],a:2,why:"La structure du projet prévoit une vidéo narrée pour les modules 3, 4 et 5."}
+];
+
+let state = JSON.parse(localStorage.getItem("kinePgaState") || '{"done":[],"best":null,"sessions":0,"lastModule":1}');
+state.sessions = Math.max(1,state.sessions||0);
+localStorage.setItem("kinePgaState",JSON.stringify(state));
+let selectedModule = state.lastModule || 1;
+let qIndex = 0, qScore = 0, answered = false;
+
+function save(){ localStorage.setItem("kinePgaState",JSON.stringify(state)); updateProgress(); }
+function updateProgress(){
+  const pct = Math.round((state.done.length/modules.length)*100);
+  document.getElementById("progressPct").textContent=pct+"%";
+  document.getElementById("progressRing").style.background=`conic-gradient(var(--accent) ${pct}%, #19324b ${pct}%)`;
+  document.getElementById("doneCount").textContent=state.done.length+"/6";
+  document.getElementById("bestScore").textContent=state.best===null?"—":state.best+"%";
+  document.getElementById("streak").textContent=state.sessions;
+}
+function setView(id){
+  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));
+  document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="study") renderLesson();
+  if(id==="quiz") renderQuiz();
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setView(b.dataset.go));
+
+function renderModules(){
+  const box=document.getElementById("moduleGrid");
+  box.innerHTML=modules.map(m=>`
+    <div class="card module ${state.done.includes(m.id)?"done":""}">
+      <div class="moduleTop"><span class="pill status">${state.done.includes(m.id)?"✓ Vu":"À travailler"}</span><span class="pill mediaPill">${m.video?"Audio + vidéo":"Audio"}</span></div>
+      <h3>${m.title}</h3><p>${m.subtitle}. Le contenu textuel exact sera injecté à partir du support source sans remplacer inutilement les éléments déjà disponibles à l’oral.</p>
+      <div class="moduleActions"><button class="primary" onclick="openModule(${m.id})">Ouvrir</button><button class="ghost" onclick="toggleDone(${m.id})">${state.done.includes(m.id)?"Marquer à revoir":"Marquer comme vu"}</button></div>
+    </div>`).join("");
+}
+function openModule(id){selectedModule=id;state.lastModule=id;save();setView("study")}
+function toggleDone(id){
+  state.done=state.done.includes(id)?state.done.filter(x=>x!==id):[...state.done,id].sort();
+  save();renderModules();renderLesson();
+}
+function renderLessonList(){
+  document.getElementById("lessonList").innerHTML=modules.map(m=>`<button class="lessonBtn ${m.id===selectedModule?"active":""}" onclick="openLesson(${m.id})"><b>${m.title}</b><small>${m.subtitle}</small></button>`).join("");
+}
+function openLesson(id){selectedModule=id;state.lastModule=id;save();renderLesson();}
+function renderLesson(){
+  renderLessonList();
+  const m=modules.find(x=>x.id===selectedModule);
+  const media = `
+    <div class="lessonBlock"><h3>Écoute du module</h3><p>Enregistrement original du module. Le lecteur apparaîtra dès que le fichier sera présent dans le dépôt.</p>
+      <audio controls preload="metadata" src="${m.audio}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></audio>
+      <div class="mediaMissing">Fichier audio pas encore publié dans le dépôt.</div>
+    </div>
+    ${m.video?`<div class="lessonBlock"><h3>Vidéo du module</h3><video controls preload="metadata" src="${m.video}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></video><div class="mediaMissing">Fichier vidéo pas encore publié dans le dépôt.</div></div>`:""}
+  `;
+  document.getElementById("lessonContent").innerHTML=`
+    <div class="eyebrow"><span class="dot"></span> Module ${m.id} / 6</div>
+    <h2>${m.title} — ${m.subtitle}</h2>
+    <div class="notice"><b>Contenu source non encore présent dans le dépôt.</b><br>Pour garantir la fiabilité du cours, cette version ne fabrique pas de notions médicales manquantes. Dès que le texte, les slides ou les médias du module sont ajoutés, cette zone peut être remplacée par une synthèse fidèle.</div>
+    ${media}
+    <div class="lessonBlock"><h3>Rappel actif — avant de revoir le support</h3><ul><li>Quels sont les 3 à 5 messages essentiels que tu peux restituer de mémoire ?</li><li>Quelle notion pourrais-tu expliquer à un patient ou à un collègue avec des mots simples ?</li><li>Quel point reste flou ou confus ? Note-le avant de vérifier.</li></ul></div>
+    <div class="lessonBlock"><h3>Exemple d’entraînement</h3><p>Choisis une notion de ce module et construis un mini-cas : situation initiale → information pertinente → décision ou explication attendue. Réponds d’abord sans support, puis confronte ta réponse au cours.</p></div>
+    <div class="lessonBlock"><button class="primary" onclick="toggleDone(${m.id})">${state.done.includes(m.id)?"✓ Module vu — cliquer pour remettre à revoir":"Marquer ce module comme vu"}</button></div>
+  `;
+}
+function renderCards(){
+  document.getElementById("flashcards").innerHTML=flashData.map((f,i)=>`<div class="card flash" onclick="this.classList.toggle('revealed')"><small>FICHE ${String(i+1).padStart(2,"0")}</small><div class="question"><b>${f[0]}</b><p class="muted">Clique pour révéler</p></div><div class="answer">${f[1]}</div></div>`).join("");
+}
+function renderQuiz(){
+  const wrap=document.getElementById("quizWrap");
+  if(qIndex>=quiz.length){
+    const pct=Math.round(qScore/quiz.length*100);
+    state.best=state.best===null?pct:Math.max(state.best,pct);save();
+    wrap.innerHTML=`<div class="card quizCard" style="text-align:center"><div class="eyebrow"><span class="dot"></span> Résultat</div><h3 style="font-size:2rem">Score : ${pct}%</h3><p class="muted">${qScore} bonne(s) réponse(s) sur ${quiz.length}. Utilise surtout les erreurs pour décider quoi revoir.</p><button class="primary" onclick="restartQuiz()">Recommencer</button></div>`;
+    return;
+  }
+  const q=quiz[qIndex];answered=false;
+  wrap.innerHTML=`<div class="card quizCard"><div class="qMeta"><span>Question ${qIndex+1}/${quiz.length}</span><span>Score ${qScore}</span></div><h3>${q.q}</h3><div class="choices">${q.choices.map((c,i)=>`<button class="choice" onclick="answerQuiz(${i},this)">${c}</button>`).join("")}</div><div class="feedback" id="feedback"></div><div class="quizFooter"><button class="primary" id="nextQ" style="display:none" onclick="nextQuiz()">Question suivante</button></div></div>`;
+}
+function answerQuiz(i,btn){
+  if(answered)return;answered=true;
+  const q=quiz[qIndex]; if(i===q.a)qScore++;
+  document.querySelectorAll(".choice").forEach((b,idx)=>{ if(idx===q.a)b.classList.add("correct"); else if(idx===i)b.classList.add("wrong"); b.disabled=true; });
+  const f=document.getElementById("feedback");f.style.display="block";f.innerHTML=(i===q.a?"<b>Correct.</b> ":"<b>À revoir.</b> ")+q.why;
+  document.getElementById("nextQ").style.display="inline-block";
+}
+function nextQuiz(){qIndex++;renderQuiz()}
+function restartQuiz(){qIndex=0;qScore=0;renderQuiz()}
+
+document.getElementById("continueBtn").onclick=()=>openModule(state.lastModule||1);
+renderModules();renderCards();updateProgress();
+</script>
+</body>
+</html>
