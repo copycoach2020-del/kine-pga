@@ -29,7 +29,7 @@ const visual=(kind)=>{
     case 'timeline':content=box(30,48,310,130,'ENDURANCE','Durée longue')+box(380,48,310,130,'RÉSISTANCE','Intense et bref');break;
     case 'balance':content=rect(75,143,560,18,blue)+circle(355,110,35,c)+tx(354,200,'CONTRÔLER sans devenir rigide',19);break;
     case 'compare':content=box(35,60,300,125,'INTÉRÊT','Selon l’objectif')+box(385,60,300,125,'LIMITES','Selon le contexte');break;
-    case 'pyramid':content=rect(35,180,650,48,'#226a68')+tx(360,211,'ENDURANCE — base',22)+rect(95,130,530,45,'#317f79')+tx(360,160,'MOBILITÉ',20)+rect(150,85,420,42,'#459b94')+tx(360,113,'STABILITÉ',20)+rect(215,42,290,40,'#68b2a8')+tx(360,68,'FORCE',20)+rect(285,7,150,32,'#b6e5d8')+tx(360,29,'PUISSANCE',16,navy);break;
+    case 'pyramid':content=box(12,64,167,86,'MOBILITÉ','Amplitude','#247e6f')+arrow(180,108,193,108)+box(199,64,160,86,'STABILITÉ','Contrôle','#286995')+arrow(361,108,374,108)+box(380,64,147,86,'FORCE','Effort','#ba8a22')+arrow(529,108,540,108)+box(546,64,163,86,'PUISSANCE','Rapidité','#ae4545')+rect(12,171,697,35,'#376f4e')+tx(360,195,'ENDURANCE — base',20);break;
     case 'power':content=box(40,62,290,116,'FORCE','Produire un effort')+tx(358,124,'+',28,gold)+box(394,62,287,116,'RAPIDITÉ','Puissance');break;
     case 'profiles':content=[['JUNIORS','Croissance'],['SERIOUS','Objectifs'],['WEEKEND','Temps libre'],['SENIORS','Adaptation']].map((p,i)=>box(20+i*178,60,165,110,p[0],p[1])).join('');break;
     default:return '';
