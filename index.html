@@ -27,7 +27,7 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 @media(max-width:650px){.card{padding:16px}.wrap{margin:10px auto}.slide{padding:16px}header{padding:23px 18px}}
 </style>
 </head><body>
-<header><h1>Kiné • Préparation physique et golf</h1><p>10 modules • 6 audios publiés • fiches visuelles • 44 questions ouvertes • examen blanc</p></header>
+<header><h1>Kiné • Préparation physique et golf</h1><p>10 modules audio • fiches visuelles • 47 questions ouvertes • 2 examens blancs</p></header>
 <div class="wrap"><nav class="tabs" aria-label="Navigation">
 <button id="tab-modules" onclick="showTab('modules')">10 modules</button>
 <button id="tab-practice" onclick="showTab('practice')">Questions ouvertes</button>
@@ -40,12 +40,12 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 <section id="practice"><div class="card"><h2>Questions ouvertes avec corrigés</h2><p>Réponds sans notes. Clique ensuite sur « Afficher la réponse » : le corrigé n'apparaît que sur demande.</p>
 <label>Choisir un module : <select id="filter" onchange="renderQuestions()"><option value="all">Tous les modules</option></select></label>
 <button class="secondary" onclick="onlyErrors()">Réviser les questions à revoir</button></div><div id="question-list"></div></section>
-<section id="exam"><div class="card"><h2>Examen blanc — 12 questions ouvertes</h2><p>Entraînement non officiel. Réponds d'abord par écrit, sans aide, puis affiche les corrections.</p></div><div id="exam-list"></div></section>
+<section id="exam"><div class="card"><h2>Examens blancs — questions ouvertes</h2><p>Entraînements non officiels. Réponds d'abord par écrit, puis affiche les corrections.</p><label for="examMode">Choisir le sujet : </label><select id="examMode" onchange="renderExam()"><option value="anatomy">Examen 1 — Anatomie et bases (12 questions)</option><option value="physical">Examen 2 — Qualités physiques (8 questions)</option></select></div><div id="exam-list"></div></section>
 <section id="progress"><div class="card"><h2>Suivi des acquis</h2><p class="muted">0 = à revoir ; 1 = partiel ; 2 = maîtrisé. Le suivi est enregistré sur cet appareil uniquement.</p><div id="stats"></div><div class="actions"><button onclick="exportProgress()">Exporter ma progression</button><button class="secondary" onclick="resetProgress()">Effacer les réponses sur cet appareil</button></div></div></section>
 </main>
 <section class="card"><h3>Sources et limites</h3><p>Référence principale : syllabus <i>Préparation physique et golf</i>, Emmanuel Spies, pages 3 à 23. Les questions d'entraînement sont reformulées à partir de ce support. Les exemples et interprétations pédagogiques ne sont pas des questions officiellement confirmées.</p><p class="muted">Les trois MP4 commentés des modules 3 à 5 ne sont pas encore hébergés dans le dépôt. Les schémas de synthèse sont consultables ici, avec les enregistrements audio séparés ; il ne s'agit pas des vidéos originales.</p></section>
 </div><footer>Parcours pédagogique Kiné PGA • version restaurée • le cours audio reste accessible sans écran</footer>
-<script src="questions.js"></script><script src="questions_7_10.js"></script><script>
+<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script>
 const modules=[
 {n:1,title:"Introduction : pourquoi préparer le corps du golfeur ?",pages:"3–6",objective:"Les quatre objectifs et les quatre chiffres du swing."},
 {n:2,title:"Le corps humain et les os",pages:"7–10",objective:"Les systèmes du corps et les cinq rôles des os."},
@@ -116,10 +116,10 @@ function renderQuestions(onlyMistakes){
  document.getElementById("question-list").innerHTML=qs.length?qs.map(q=>card(q,"q")).join(""):'<div class="card">Aucune question à afficher.</div>';
 }
 function onlyErrors(){document.getElementById("filter").value="all";renderQuestions(true)}
-function renderExam(){document.getElementById("exam-list").innerHTML=questions.filter(q=>exam.includes(q.n)).map(q=>card(q,"e")).join("")}
+function renderExam(){const mode=document.getElementById("examMode")?.value||"anatomy";const ids=mode==="physical"?[25,28,30,33,35,37,40,41]:exam;document.getElementById("exam-list").innerHTML=questions.filter(q=>ids.includes(q.n)).map(q=>card(q,mode==="physical"?"p":"e")).join("")}
 function renderStats(){document.getElementById("stats").innerHTML=modules.map(m=>{const q=questions.filter(x=>x.mod===m.n);return '<p><b>Module '+m.n+'</b> : '+q.filter(x=>(store["q"+x.n]||{}).grade===2).length+' / '+q.length+' questions maîtrisées</p>'}).join("")}
 function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progression_kine_pga.json";a.click();URL.revokeObjectURL(a.href)}
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
 document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script></body></html>
+</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script></body></html>
