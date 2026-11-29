@@ -140,7 +140,7 @@ const entry=set[slideIndex];if(!entry)return;
 const extra=entry[2]==="fiberfull"?"" :drawFor(entry[2]);
 let table="";
 if(currentModule===4 && slideIndex===7){
-const cols=[["Capillaires","Nombreux","Nombreux","Peu nombreux"],["Myoglobine","Élevée","Élevée","Faible"],["Glycogène","Faible","Modéré","Élevée"],["Diamètre","Petit","Grand","Grand"]];
+const cols=[["Capillaires","Nombreux","Nombreux","Peu nombreux"],["Myoglobine","Élevée","Élevée","Faible"],["Couleur de fibre","Rouge","Blanc","Blanc"],["Glycogène","Faible","Modéré","Élevée"],["Diamètre","Petit","Grand","Grand"]];
 table='<div class="table-scroll"><table><tr><th>Critère</th><th>I</th><th>IIa</th><th>IIb</th></tr>'+cols.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</table></div>';
 }
 const el=document.getElementById("slide-view");if(!el)return;
