@@ -27,9 +27,9 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 @media(max-width:650px){.card{padding:16px}.wrap{margin:10px auto}.slide{padding:16px}header{padding:23px 18px}}
 </style>
 </head><body>
-<header><h1>Kiné • Préparation physique et golf</h1><p>6 modules • ta voix originale • fiches visuelles • 24 questions ouvertes • examen blanc</p></header>
+<header><h1>Kiné • Préparation physique et golf</h1><p>10 modules • 6 audios publiés • fiches visuelles • 44 questions ouvertes • examen blanc</p></header>
 <div class="wrap"><nav class="tabs" aria-label="Navigation">
-<button id="tab-modules" onclick="showTab('modules')">6 modules</button>
+<button id="tab-modules" onclick="showTab('modules')">10 modules</button>
 <button id="tab-practice" onclick="showTab('practice')">Questions ouvertes</button>
 <button id="tab-exam" onclick="showTab('exam')">Examen blanc</button>
 <button id="tab-progress" onclick="showTab('progress')">Progression</button>
@@ -45,14 +45,18 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 </main>
 <section class="card"><h3>Sources et limites</h3><p>Référence principale : syllabus <i>Préparation physique et golf</i>, Emmanuel Spies, pages 3 à 23. Les questions d'entraînement sont reformulées à partir de ce support. Les exemples et interprétations pédagogiques ne sont pas des questions officiellement confirmées.</p><p class="muted">Les trois MP4 commentés des modules 3 à 5 ne sont pas encore hébergés dans le dépôt. Les schémas de synthèse sont consultables ici, avec les enregistrements audio séparés ; il ne s'agit pas des vidéos originales.</p></section>
 </div><footer>Parcours pédagogique Kiné PGA • version restaurée • le cours audio reste accessible sans écran</footer>
-<script src="questions.js"></script><script>
+<script src="questions.js"></script><script src="questions_7_10.js"></script><script>
 const modules=[
 {n:1,title:"Introduction : pourquoi préparer le corps du golfeur ?",pages:"3–6",objective:"Les quatre objectifs et les quatre chiffres du swing."},
 {n:2,title:"Le corps humain et les os",pages:"7–10",objective:"Les systèmes du corps et les cinq rôles des os."},
 {n:3,title:"Les articulations",pages:"11–14",objective:"Cartilage, capsule, ligament, tendon et fibrocartilages."},
 {n:4,title:"Les muscles",pages:"15–19",objective:"Types, structure, propriétés et fibres musculaires."},
 {n:5,title:"Joint by Joint",pages:"20–21",objective:"Mobilité, stabilité et contrôle du mouvement."},
-{n:6,title:"Sommes-nous tous pareils ?",pages:"22–23",objective:"Différences anatomiques et adaptation du coaching."}
+{n:6,title:"Sommes-nous tous pareils ?",pages:"22–23",objective:"Différences anatomiques et adaptation du coaching."},
+{"n":7,"title":"Endurance et mobilité","pages":"25–28","objective":"Définitions, avantages et limites de l’endurance et de la mobilité."},
+{"n":8,"title":"Coordination, stabilité et force","pages":"29–30","objective":"Séquence du swing, dissociation, force et facteurs limitants."},
+{"n":9,"title":"Vitesse et résistance","pages":"31–32","objective":"Vitesse de club, différence endurance/résistance, limites."},
+{"n":10,"title":"Préparation physique spécifique au golf","pages":"33–34","objective":"Mobilité, stabilité, force, puissance, endurance et types de joueurs."}
 ];
 const slides={
 1:[["Objectifs du cours","Comprendre le corps ; faire le lien corps-swing ; évaluer les capacités de base ; appliquer quelques exercices correctifs."],["Caractéristiques du swing","Selon le syllabus : 69 muscles, 13 articulations, environ 1,5 seconde et trois plans de l’espace."]],
@@ -116,6 +120,6 @@ function renderExam(){document.getElementById("exam-list").innerHTML=questions.f
 function renderStats(){document.getElementById("stats").innerHTML=modules.map(m=>{const q=questions.filter(x=>x.mod===m.n);return '<p><b>Module '+m.n+'</b> : '+q.filter(x=>(store["q"+x.n]||{}).grade===2).length+' / '+q.length+' questions maîtrisées</p>'}).join("")}
 function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progression_kine_pga.json";a.click();URL.revokeObjectURL(a.href)}
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
-document.getElementById("filter").innerHTML+='<option value="1">Module 1</option><option value="2">Module 2</option><option value="3">Module 3</option><option value="4">Module 4</option><option value="5">Module 5</option><option value="6">Module 6</option>';
+document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="visual_cards.js"></script></body></html>
+</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="modules_7_10.js"></script></body></html>
