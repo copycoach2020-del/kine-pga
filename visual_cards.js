@@ -100,7 +100,7 @@ const SL={
 ["Trois détails du cartilage","Il couvre les surfaces osseuses articulaires, son épaisseur dépend des pressions supportées et il ne possède pas de vaisseaux sanguins.","cartilage","p. 13"],
 ["La capsule articulaire","Manchon fibreux autour de l’articulation : partie fibreuse externe et partie synoviale interne.","synovial","p. 14"],
 ["Ne pas confondre ligament et tendon","Le ligament est un moyen d’union de l’articulation qui limite certains mouvements. Le tendon transmet l’effort du muscle à l’os.","ligament","p. 14 + rappel anatomique"],
-["Trois types de fibrocartilages","Labrum à l’épaule/hanche ; ménisque au genou ; disque notamment à l’articulation temporo-mandibulaire.","fibro","p. 13"],
+["Trois types de fibrocartilages","Quand les surfaces articulaires ne s’emboîtent pas parfaitement (incongruence), des fibrocartilages peuvent aider à adapter la jonction : labrum à l’épaule/hanche, ménisque au genou, disque notamment à l’articulation temporo-mandibulaire.","fibro","p. 13"],
 ["Synthèse avant les questions","Articulation ; cartilage ; capsule ; ligament ; tendon ; labrum, ménisque et disque : peux-tu les expliquer sans regarder ?","synovial","p. 11–14"]
 ],
 4:[
