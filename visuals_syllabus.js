@@ -20,7 +20,7 @@ openModule=function(n){
   const gallery=document.createElement('section');
   gallery.className='syllabus-gallery';
   gallery.setAttribute('aria-label','Illustrations originales du syllabus');
-  gallery.style.cssText='display:none;margin:26px 0;padding:18px;border-radius:14px;border:1px solid #a3c8c1;background:#f3faf8';
+  gallery.style.cssText='display:block;margin:26px 0;padding:18px;border-radius:14px;border:1px solid #a3c8c1;background:#f3faf8';
   gallery.innerHTML='<h3 style="margin:0 0 8px">Visuels originaux du syllabus</h3><p class="muted" style="margin-top:0">Diapositives d’Emmanuel Spies (2026), à consulter à l’arrêt. Clique sur une image pour l’agrandir.</p><div class="syllabus-images" style="display:grid;gap:20px"></div>';
   const target=gallery.querySelector('.syllabus-images');
   const anchors=host.querySelectorAll('hr');
@@ -38,8 +38,8 @@ openModule=function(n){
     const cap=document.createElement('p');cap.style.cssText='font-size:13px;color:#375e5a;margin:6px 0 0';
     cap.textContent='Page '+num+' — '+label+' • Visuel original';
     a.append(img,cap);
-    img.onload=()=>{gallery.style.display='block';target.appendChild(a)};
-    img.onerror=()=>{};
+    target.appendChild(a);
+    img.onerror=()=>{cap.textContent='Impossible de charger la page '+num+' — cliquer ici pour ouvrir le fichier';cap.style.color='#a23b31';};
     img.src=src;
   });
 };
