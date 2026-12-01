@@ -88,6 +88,26 @@ function showSlide(i){
  document.getElementById("slide-view").innerHTML='<span class="tag">Diapositive '+(slideIndex+1)+' / '+set.length+'</span><h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p>';
 }
 function syncSlide(a){if(!Number.isFinite(a.duration)||a.duration<=0)return;const len=(slides[currentModule]||[]).length;const next=Math.min(len-1,Math.floor(a.currentTime/a.duration*len));if(next!==slideIndex)showSlide(next)}
+function syllabusOriginalGallery(n){
+ const list={
+  2:[[8,"Grandes fonctions du corps humain"]],
+  3:[[12,"Types d’articulations"],[13,"Articulation synoviale"]],
+  4:[[16,"Structure du muscle"],[18,"Tableau des fibres musculaires"]],
+  5:[[20,"Joint by Joint"],[21,"Application au golf"]],
+  6:[[22,"Différences anatomiques de la hanche"],[23,"Comparaison des coupes de cuisse"]],
+  7:[[26,"Qualités physiques du swing"]],
+  10:[[33,"Qualités physiques spécifiques au golf"]]
+ }[n]||[];
+ if(!list.length)return "";
+ return '<div class="card syllabus-originals" style="border:2px solid #087d75;background:#f3faf8;margin-top:24px">'+
+ '<h3>Images originales du syllabus</h3><p class="muted">Clique sur chaque image pour l’ouvrir en grand. Extraits du support Emmanuel Spies (2026).</p>'+
+ list.map(([page,title])=>{
+  const src="syllabus/syllabus_page_"+String(page).padStart(2,"0")+".jpg";
+  return '<figure style="margin:20px 0"><a href="'+src+'" target="_blank" rel="noopener">'+
+  '<img src="'+src+'" loading="eager" alt="Diapositive du syllabus page '+page+' : '+esc(title)+'" style="display:block;width:100%;height:auto;max-width:100%;border-radius:8px;border:1px solid #b5cfc9;background:#fff"></a>'+
+  '<figcaption style="font-size:14px;color:#375e5a;margin-top:7px">Page '+page+' — '+esc(title)+' • cliquer pour agrandir</figcaption></figure>';
+ }).join("")+'</div>';
+}
 function openModule(n){
  const prev=document.getElementById("moduleAudio");if(prev)prev.pause();
  currentModule=n;
@@ -96,7 +116,7 @@ function openModule(n){
  '<hr><h3>Fiches visuelles complémentaires</h3><p class="muted">Les fiches suivent approximativement les étapes de l’audio. Consultation conseillée à l’arrêt, pas à vélo.</p><div id="slide-view" class="slide"></div>'+diagram(n)+
  '<div class="actions"><button class="secondary" onclick="showSlide(slideIndex-1)">← Précédente</button><button class="secondary" onclick="showSlide(slideIndex+1)">Suivante →</button></div>'+
  ((n>=3&&n<=5)?'<p class="status">Les MP4 originaux avec voix ne sont pas encore hébergés ici. Les illustrations ci-dessus remplacent provisoirement leur affichage ; ta voix reste disponible dans le lecteur audio.</p>':'')+
- '<hr><h3>Vérifier ses acquis</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">Faire les questions du module '+n+'</button></div>';
+ '</div>'+syllabusOriginalGallery(n)+'<div class="card"><hr><h3>Vérifier ses acquis</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">Faire les questions du module '+n+'</button></div>';
  slideIndex=0;showSlide(0);document.getElementById("module-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function startModuleQuestions(n){document.getElementById("filter").value=String(n);showTab("practice");renderQuestions()}
@@ -122,4 +142,4 @@ function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
 document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visuals_syllabus.js"></script></body></html>
+</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script></body></html>
