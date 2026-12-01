@@ -25,6 +25,11 @@ select{padding:8px;border:1px solid #a9c7c1;border-radius:7px;background:white}
 footer{padding:26px;text-align:center;color:#526a65;font-size:13px}
 small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9px}
 @media(max-width:650px){.card{padding:16px}.wrap{margin:10px auto}.slide{padding:16px}header{padding:23px 18px}}
+
+/* Fiches de hauteur uniforme, sans couper les tableaux ni les schémas. */
+#slide-view{height:570px;min-height:570px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;box-sizing:border-box}
+#slide-view .visual-layout{min-height:100%;box-sizing:border-box}
+@media(max-width:650px){#slide-view{height:510px;min-height:510px}}
 </style>
 </head><body>
 <header><h1>Kiné • Préparation physique et golf</h1><p>10 modules audio • fiches visuelles • 47 questions ouvertes • 2 examens blancs</p></header>
@@ -114,7 +119,7 @@ function openModule(n){
  const m=modules.find(x=>x.n===n),qCount=questions.filter(q=>q.mod===n).length;
  document.getElementById("module-detail").innerHTML='<div class="card"><h2>Module '+n+' — '+esc(m.title)+'</h2><span class="tag">Syllabus pages '+m.pages+'</span><h3>🎧 Écouter le cours</h3><p>Enregistrement personnel disponible sans transcription affichée.</p><audio controls preload="metadata" id="moduleAudio" src="audios/module_'+n+'.mp3" ontimeupdate="syncSlide(this)" onseeked="syncSlide(this)"></audio>'+
  '<hr><h3>Fiches visuelles complémentaires</h3><p class="muted">Les fiches suivent approximativement les étapes de l’audio. Consultation conseillée à l’arrêt, pas à vélo.</p><div id="slide-view" class="slide"></div>'+(n===3?'':diagram(n))+
- '<div class="actions"><button class="secondary" onclick="showSlide(slideIndex-1)">← Précédente</button><button class="secondary" onclick="showSlide(slideIndex+1)">Suivante →</button></div>'+(n===3?diagram(n):'')+
+ '<div class="actions"><button id="slide-prev" class="secondary" onclick="showSlide(slideIndex-1)">← Précédente</button><button id="slide-next" class="secondary" onclick="showSlide(slideIndex+1)">Suivante →</button></div>'+(n===3?diagram(n):'')+
  ''+
  '</div>'+syllabusOriginalGallery(n)+'<div class="card"><hr><h3>Vérifier ses acquis</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">Faire les questions du module '+n+'</button></div>';
  slideIndex=0;showSlide(0);document.getElementById("module-detail").scrollIntoView({behavior:"smooth",block:"start"});
@@ -142,4 +147,19 @@ function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
 document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script></body></html>
+</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script>
+/* Adapter les commandes au début et à la fin de chaque jeu de fiches. */
+(function(){
+  const previousShowSlide=showSlide;
+  showSlide=function(index){
+    previousShowSlide(index);
+    const set=slides[currentModule]||[];
+    const previous=document.getElementById('slide-prev');
+    const next=document.getElementById('slide-next');
+    if(previous)previous.hidden=(slideIndex<=0);
+    if(next)next.hidden=(set.length===0||slideIndex>=set.length-1);
+    const viewport=document.getElementById('slide-view');
+    if(viewport)viewport.scrollTop=0;
+  };
+})();
+</script></body></html>
