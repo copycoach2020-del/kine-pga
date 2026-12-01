@@ -113,8 +113,8 @@ function openModule(n){
  currentModule=n;
  const m=modules.find(x=>x.n===n),qCount=questions.filter(q=>q.mod===n).length;
  document.getElementById("module-detail").innerHTML='<div class="card"><h2>Module '+n+' — '+esc(m.title)+'</h2><span class="tag">Syllabus pages '+m.pages+'</span><h3>🎧 Écouter le cours</h3><p>Enregistrement personnel disponible sans transcription affichée.</p><audio controls preload="metadata" id="moduleAudio" src="audios/module_'+n+'.mp3" ontimeupdate="syncSlide(this)" onseeked="syncSlide(this)"></audio>'+
- '<hr><h3>Fiches visuelles complémentaires</h3><p class="muted">Les fiches suivent approximativement les étapes de l’audio. Consultation conseillée à l’arrêt, pas à vélo.</p><div id="slide-view" class="slide"></div>'+diagram(n)+
- '<div class="actions"><button class="secondary" onclick="showSlide(slideIndex-1)">← Précédente</button><button class="secondary" onclick="showSlide(slideIndex+1)">Suivante →</button></div>'+
+ '<hr><h3>Fiches visuelles complémentaires</h3><p class="muted">Les fiches suivent approximativement les étapes de l’audio. Consultation conseillée à l’arrêt, pas à vélo.</p><div id="slide-view" class="slide"></div>'+(n===3?'':diagram(n))+
+ '<div class="actions"><button class="secondary" onclick="showSlide(slideIndex-1)">← Précédente</button><button class="secondary" onclick="showSlide(slideIndex+1)">Suivante →</button></div>'+(n===3?diagram(n):'')+
  ''+
  '</div>'+syllabusOriginalGallery(n)+'<div class="card"><hr><h3>Vérifier ses acquis</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">Faire les questions du module '+n+'</button></div>';
  slideIndex=0;showSlide(0);document.getElementById("module-detail").scrollIntoView({behavior:"smooth",block:"start"});
