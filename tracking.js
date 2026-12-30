@@ -213,10 +213,10 @@ function mount(){
  if(initialized)return;initialized=true;
  const nav=document.querySelector("nav.tabs");const main=document.querySelector("main");if(!nav||!main)return;
  if(enabled||new URLSearchParams(location.search).has("suivi")){
-  const tab=document.createElement("button");tab.id="tab-tracking";tab.textContent="Compte / suivi privé";
-  tab.onclick=()=>showTab("tracking");nav.appendChild(tab);
-  const section=document.createElement("section");section.id="tracking";section.innerHTML='<div id="tracking-content"></div><p id="tracking-status" role="status" aria-live="polite"></p>';
-  main.appendChild(section);
+  let tab=document.getElementById("tab-tracking");
+  if(!tab){tab=document.createElement("button");tab.id="tab-tracking";tab.textContent="Compte / suivi privé";tab.onclick=()=>showTab("tracking");nav.appendChild(tab);}
+  let section=document.getElementById("tracking");
+  if(!section){section=document.createElement("section");section.id="tracking";section.innerHTML='<div id="tracking-content"></div><p id="tracking-status" role="status" aria-live="polite"></p>';main.appendChild(section);}
   const redirectResult=enabled?acceptRedirectSession():false;
   drawAccount();
   if(typeof redirectResult==="string"){status("Le lien de connexion n’a pas fonctionné : "+redirectResult,true);showTab("tracking");}
