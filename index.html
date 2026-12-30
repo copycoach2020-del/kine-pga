@@ -38,6 +38,7 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 <button id="tab-practice" onclick="showTab('practice')">Questions ouvertes</button>
 <button id="tab-exam" onclick="showTab('exam')">Examen blanc</button>
 <button id="tab-progress" onclick="showTab('progress')">Progression</button>
+<button id="tab-tracking" onclick="showTab('tracking')">Compte / suivi privé</button>
 </nav>
 <main>
 <section id="modules" class="current"><p class="muted">Écoute les modules, puis consulte les fiches de synthèse. Les longues transcriptions ne sont plus affichées. Les exercices et leurs corrigés restent accessibles à la demande.</p>
@@ -47,6 +48,7 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 <button class="secondary" onclick="onlyErrors()">Réviser les questions à revoir</button></div><div id="question-list"></div></section>
 <section id="exam"><div class="card"><h2>Examens blancs — questions ouvertes</h2><p>Entraînements non officiels. Réponds d'abord par écrit, puis affiche les corrections.</p><label for="examMode">Choisir le sujet : </label><select id="examMode" onchange="renderExam()"><option value="anatomy">Examen 1 — Anatomie et bases (12 questions)</option><option value="physical">Examen 2 — Qualités physiques (8 questions)</option></select></div><div id="exam-list"></div></section>
 <section id="progress"><div class="card"><h2>Suivi des acquis</h2><p class="muted">0 = à revoir ; 1 = partiel ; 2 = maîtrisé. Le suivi est enregistré sur cet appareil uniquement.</p><div id="stats"></div><div class="actions"><button onclick="exportProgress()">Exporter ma progression</button><button class="secondary" onclick="resetProgress()">Effacer les réponses sur cet appareil</button></div></div></section>
+<section id="tracking"><div id="tracking-content"><div class="card"><h2>Compte / suivi privé</h2><p>Le suivi sécurisé est en cours de chargement. Si ce message reste affiché, la connexion au service n’est pas encore active.</p></div></div><p id="tracking-status" role="status" aria-live="polite"></p></section>
 </main>
 <section class="card"><h3>Sources et limites</h3><p>Référence principale : syllabus <i>Préparation physique et golf</i>, Emmanuel Spies, pages 3 à 23. Les questions d'entraînement sont reformulées à partir de ce support. Les exemples et interprétations pédagogiques ne sont pas des questions officiellement confirmées.</p></section>
 </div><footer>Parcours pédagogique Kiné PGA • version restaurée • le cours audio reste accessible sans écran</footer>
