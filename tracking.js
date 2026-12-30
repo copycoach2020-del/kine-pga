@@ -20,6 +20,22 @@ async function login(email,password){
  if(!resp.ok)throw Error(val.error_description||val.msg||val.message||"Connexion refusée");
  return {access_token:val.access_token,refresh_token:val.refresh_token,expires_at:Math.floor(Date.now()/1000)+(val.expires_in||3600)};
 }
+async function sendMagicLink(email){
+ const response=await fetch(base+"/auth/v1/otp",{method:"POST",headers:{"apikey":cfg.publishableKey,"Content-Type":"application/json"},body:JSON.stringify({email,create_user:false,options:{email_redirect_to:"https://copycoach2020-del.github.io/kine-pga/"}})});
+ const payload=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error(payload.error_description||payload.message||"Impossible d’envoyer le lien.");
+}
+function acceptRedirectSession(){
+ const params=new URLSearchParams(location.hash.replace(/^#/,""));
+ const access=params.get("access_token"),refreshToken=params.get("refresh_token");
+ if(access&&refreshToken){
+  session={access_token:access,refresh_token:refreshToken,expires_at:Math.floor(Date.now()/1000)+Number(params.get("expires_in")||3600)};
+  persist();history.replaceState(null,"",location.pathname+location.search);return true;
+ }
+ const error=params.get("error_description")||params.get("error");
+ if(error){history.replaceState(null,"",location.pathname+location.search);return error;}
+ return false;
+}
 async function refresh(){
  if(!session?.refresh_token)throw Error("Session expirée : reconnecte-toi.");
  const resp=await fetch(base+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"apikey":cfg.publishableKey,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:session.refresh_token})});
@@ -170,6 +186,11 @@ function drawAccount(){
    try{session=await login(String(fd.get("email")),String(fd.get("password")));persist();await beginSession();}
    catch(e){status(e.message,true);if(!identity){session=null;persist()}}
   };
+  const magic=document.createElement("form");
+  magic.id="tracking-magic";
+  magic.innerHTML=`<hr><h3>Connexion sans mot de passe</h3><p>Un lien personnel sera envoyé à l’adresse d’un compte autorisé.</p><label>Adresse e-mail<br><input type="email" name="email" required autocomplete="email" style="width:100%;padding:10px;margin:6px 0 12px;border:1px solid #abc8c0;border-radius:8px"></label><button type="submit">Recevoir mon lien sécurisé</button>`;
+  panel.querySelector(".card").appendChild(magic);
+  magic.onsubmit=async ev=>{ev.preventDefault();const fd=new FormData(magic);status("Envoi du lien demandé…");try{await sendMagicLink(String(fd.get("email")));status("Si ce compte est autorisé, un lien sera envoyé. Consulte ta boîte e-mail.");}catch(e){status(e.message,true)}};
   return;
  }
  panel.innerHTML='<div class="card"><p>Connecté avec <b>'+safe(identity.email||"compte authentifié")+'</b> · '+(coach?"Accès coach":"Accès étudiant")+'</p><button id="tracking-logout" class="secondary">Se déconnecter</button></div>'+
@@ -196,8 +217,10 @@ function mount(){
   tab.onclick=()=>showTab("tracking");nav.appendChild(tab);
   const section=document.createElement("section");section.id="tracking";section.innerHTML='<div id="tracking-content"></div><p id="tracking-status" role="status" aria-live="polite"></p>';
   main.appendChild(section);
+  const redirectResult=enabled?acceptRedirectSession():false;
   drawAccount();
-  if(session&&enabled)beginSession().catch(e=>{status(e.message,true);session=null;identity=null;persist();drawAccount()});
+  if(typeof redirectResult==="string"){status("Le lien de connexion n’a pas fonctionné : "+redirectResult,true);showTab("tracking");}
+  if(session&&enabled)beginSession().then(()=>{if(redirectResult===true)showTab("tracking")}).catch(e=>{status(e.message,true);session=null;identity=null;persist();drawAccount();showTab("tracking")});
  }
 }
 mount();
