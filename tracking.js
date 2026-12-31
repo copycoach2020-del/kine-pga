@@ -161,7 +161,7 @@ function dashboardCard(r){
   const contents=questions.filter(q=>data[prefix+q.n]?.text).map(q=>'<p><b>'+safe(q.question)+'</b><span style="display:block;white-space:pre-wrap">'+safe(data[prefix+q.n].text)+'</span><small>'+safe(rowGrade(data[prefix+q.n].grade))+'</small></p>').join("");
   return '<details><summary>'+label+' : '+questions.filter(q=>data[prefix+q.n]?.text).length+' réponse(s)</summary>'+contents+'</details>';
  }).join("");
- return '<article class="card"><h3>'+safe(r.student_label||"Étudiant")+'</h3><p class="muted">Dernière synchronisation : '+safe(ts)+'</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+metric("Modules ouverts",visited+"/10")+metric("Modules marqués étudiés",studied+"/10")+metric("Réponses rédigées",answered+"/47")+metric("Questions maîtrisées",mastered+"/47")+'</div><h4>Détail par module</h4>'+moduleDetails+'<h4>Examens blancs</h4>'+examDetails+'</article>';
+ return '<article class="card"><h3>'+safe(r.student_label||"Étudiant")+'</h3><p class="muted">Dernière synchronisation : '+safe(ts)+'</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+metric("Modules ouverts",visited+"/"+modules.length)+metric("Modules marqués étudiés",studied+"/"+modules.length)+metric("Réponses rédigées",answered+"/"+questions.length)+metric("Questions maîtrisées",mastered+"/"+questions.length)+'</div><h4>Détail par module</h4>'+moduleDetails+'<h4>Examens blancs</h4>'+examDetails+'</article>';
 }
 async function refreshCoach(){
  const panel=document.getElementById("coach-dashboard");
