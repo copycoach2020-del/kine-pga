@@ -442,5 +442,50 @@ window.PGA_VALIDATION_CRITERIA={
     "rotation externe|externe|re",
     "thorax|thorac",
     "protocole|bareme|limite|complement"
+  ],
+  "74": [
+    "dissociation|dissocier",
+    "bassin|pelvis",
+    "tronc|thorax",
+    "posterieur|posterieure|arriere"
+  ],
+  "75": [
+    "bassin|pelvis",
+    "tronc|thorax",
+    "mobil|boug|rotat|tourne",
+    "control|stabil"
+  ],
+  "76": [
+    "tronc|thorax",
+    "bassin|pelvis",
+    "mobil|boug|rotat|tourne",
+    "control|stabil|inverse"
+  ],
+  "77": [
+    "deux|inverse|sens|direction",
+    "different|distinct|pas automatiquement|non equival",
+    "control|coordination|mouvement"
+  ],
+  "78": [
+    "chaine",
+    "posterieur|posterieure",
+    "stabil"
+  ],
+  "79": [
+    "coordination|sequence|encha",
+    "bassin",
+    "tronc|thorax",
+    "control|stabil|dissoci"
+  ],
+  "80": [
+    "observ|constat|mouvement",
+    "test|evalu|verifi|examiner",
+    "pas|sans|insuffisant|ne prouve|impossible|non",
+    "cause|force|defaut"
+  ],
+  "81": [
+    "protocole|bareme|seuil",
+    "pas|sans|absence|non",
+    "interpret|pruden|contexte|demonstra"
   ]
 };
