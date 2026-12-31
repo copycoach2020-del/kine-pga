@@ -761,5 +761,57 @@ window.PGA_VALIDATION_CRITERIA={
     "mobilit",
     "stabilit",
     "differen|specifi|region|hanche|tronc"
+  ],
+  "131": [
+    "prepar|echauff",
+    "effort|corps",
+    "energie|fatigu|epuis"
+  ],
+  "132": [
+    "prepar|effort",
+    "energie|fatigue",
+    "temperature|chauff",
+    "neuro|reactiv",
+    "articul|lubrifi"
+  ],
+  "133": [
+    "performance",
+    "sensatio|harmoni",
+    "blessure|risque"
+  ],
+  "134": [
+    "prepar|echauff",
+    "energie|fatigue|epuis",
+    "effort|performance|jouer"
+  ],
+  "135": [
+    "general|corps entier",
+    "local|region|tissu|muscle"
+  ],
+  "136": [
+    "nerveux|neuro",
+    "muscul",
+    "reactiv|coordination|reponse|activation"
+  ],
+  "137": [
+    "articul",
+    "mouvement|mobil",
+    "synov|lubrifi"
+  ],
+  "138": [
+    "non|pas|jamais|aucune garantie",
+    "risque|blessure",
+    "dimin|reduct"
+  ],
+  "139": [
+    "afgolf|federation|selection",
+    "echauff|routine|exemple"
+  ],
+  "140": [
+    "energie|fatigue|epuis",
+    "temperature",
+    "articul|mouvemen",
+    "neuromuscul|reactiv",
+    "progress|adapt"
   ]
 };
