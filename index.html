@@ -30,6 +30,16 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 #slide-view{height:570px;min-height:570px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;box-sizing:border-box}
 #slide-view .visual-layout{min-height:100%;box-sizing:border-box}
 @media(max-width:650px){#slide-view{height:510px;min-height:510px}}
+
+/* Illustrations homogènes des cartes de modules */
+.modcard{overflow:hidden;padding:0;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease}
+.modcard:hover{transform:translateY(-2px);box-shadow:0 6px 20px #0a363617}
+.modcard .module-art{aspect-ratio:330/180;width:100%;overflow:hidden;background:#134456}
+.modcard .module-art svg{display:block;width:100%;height:100%}
+.modcard .module-content{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.modcard h3{margin:12px 0}.modcard p{flex:1}
+.modcard .module-content button{align-self:flex-start}
+@media(max-width:650px){.modcard .module-content{padding:14px 16px 16px}}
 </style>
 </head><body>
 <header><h1>Kiné • Préparation physique et golf</h1><p>11 modules dont 10 audios • fiches visuelles • 56 questions ouvertes • 2 examens blancs</p></header>
@@ -54,7 +64,7 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 </main>
 <section class="card"><h3>Sources et limites</h3><p>Référence principale : syllabus <i>Préparation physique et golf</i>, Emmanuel Spies, pages 3 à 23. Les questions d'entraînement sont reformulées à partir de ce support. Les exemples et interprétations pédagogiques ne sont pas des questions officiellement confirmées.</p></section>
 </div><footer>Parcours pédagogique Kiné PGA • version restaurée • le cours audio reste accessible sans écran</footer>
-<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script src="questions_11.js"></script><script>
+<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script src="questions_11.js"></script><script src="module_thumbnails.js"></script><script>
 const modules=[
 {n:1,title:"Introduction : pourquoi préparer le corps du golfeur ?",pages:"3–6",objective:"Les quatre objectifs et les quatre chiffres du swing."},
 {n:2,title:"Le corps humain et les os",pages:"7–10",objective:"Les systèmes du corps et les cinq rôles des os."},
@@ -84,7 +94,7 @@ let currentModule=0,slideIndex=0;
 function save(){try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}}
 function showTab(id){document.querySelectorAll("main>section").forEach(x=>x.classList.toggle("current",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.id==="tab-"+id));window.scrollTo(0,0);if(id==="progress")renderStats()}
 function esc(s){return String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
-function renderModules(){document.getElementById("module-list").innerHTML=modules.map(m=>'<div class="card modcard" onclick="openModule('+m.n+')"><span class="tag">Module '+m.n+' • pages '+m.pages+'</span><h3>'+esc(m.title)+'</h3><p class="muted">'+esc(m.objective)+'</p><button>Ouvrir le module</button></div>').join("")}
+function renderModules(){document.getElementById("module-list").innerHTML=modules.map(m=>'<div class="card modcard" onclick="openModule('+m.n+')">'+window.pgaModuleThumbnail(m.n)+'<div class="module-content"><span class="tag">Module '+m.n+' • pages '+m.pages+'</span><h3>'+esc(m.title)+'</h3><p class="muted">'+esc(m.objective)+'</p><button>Ouvrir le module</button></div></div>').join("")}
 function diagram(n){
  if(n===3)return '<div class="diagram"><svg viewBox="0 0 720 240" role="img" aria-label="Comparaison ligament et tendon"><rect width="720" height="240" fill="#f7faf9"/><text x="65" y="30" font-weight="bold">LIGAMENT : os à os</text><rect x="70" y="60" width="125" height="45" rx="18" fill="#e8dcc2" stroke="#c49e6c" stroke-width="3"/><rect x="250" y="60" width="125" height="45" rx="18" fill="#e8dcc2" stroke="#c49e6c" stroke-width="3"/><path d="M195 81 Q220 65 250 81" stroke="#3b9c9b" stroke-width="17" fill="none"/><text x="155" y="135" font-size="14">Ligament</text><text x="425" y="30" font-weight="bold">TENDON : muscle à os</text><ellipse cx="475" cy="81" rx="65" ry="29" fill="#d98c8d" stroke="#a8585c" stroke-width="3"/><path d="M535 81 L609 81" stroke="#e3b35c" stroke-width="17"/><rect x="609" y="61" width="90" height="40" rx="14" fill="#e8dcc2" stroke="#c49e6c" stroke-width="3"/><text x="522" y="134" font-size="14">Tendon</text><text x="80" y="206" font-size="14">Deux structures différentes, deux fonctions différentes.</text></svg></div>';
  if(n===4)return '<div class="diagram"><svg viewBox="0 0 720 215" role="img" aria-label="Organisation d’un muscle en faisceaux puis fibres"><rect width="720" height="215" fill="#f7faf9"/><ellipse cx="130" cy="104" rx="88" ry="49" fill="#d88a88" stroke="#a95354" stroke-width="3"/><path d="M215 103 L272 103" stroke="#297f79" stroke-width="4"/><text x="88" y="36">Muscle</text><rect x="290" y="67" width="155" height="76" rx="30" fill="#eaa6a6" stroke="#a95354" stroke-width="3"/><path d="M310 86 H420 M310 104 H420 M310 122 H420" stroke="#b65858" stroke-width="5"/><text x="331" y="36">Faisceau</text><path d="M455 103 L518 103" stroke="#297f79" stroke-width="4"/><rect x="534" y="87" width="143" height="33" rx="16" fill="#f4b5b5" stroke="#a95354" stroke-width="3"/><text x="556" y="36">Fibre</text><text x="113" y="191">Du plus grand au plus petit</text></svg></div>';
