@@ -876,5 +876,77 @@ window.PGA_VALIDATION_CRITERIA={
     "douleur|sans forcer",
     "amplitude|capacite",
     "10|15"
+  ],
+  "151": [
+    "stork turns|stork",
+    "torso turns|torso",
+    "overhead deep squat|squat",
+    "leg swings|leg swing",
+    "helicopter turns|helicopter",
+    "matrice de rotation|rotation"
+  ],
+  "152": [
+    "appui|support|driver|mur",
+    "thorax|tronc",
+    "bassin|pelvis",
+    "10|15"
+  ],
+  "153": [
+    "bassin|pelvis",
+    "tronc|thorax",
+    "stork|support|appui",
+    "torso|jambe|equilibre"
+  ],
+  "154": [
+    "jambe|equilibre",
+    "bassin|pelvis",
+    "tronc|thorax|rotation",
+    "10|15"
+  ],
+  "155": [
+    "pieds|epaule|largeur",
+    "bras|avant",
+    "squat|accroup|descendre",
+    "lever|haut",
+    "10|15"
+  ],
+  "156": [
+    "club|appui",
+    "avant|arriere",
+    "10",
+    "droite|gauche|lateral",
+    "15|autre jambe|changer",
+    "tronc|stable"
+  ],
+  "157": [
+    "fente",
+    "bras|ecarte",
+    "rotation|tourner|tronc",
+    "stabil",
+    "10|15"
+  ],
+  "158": [
+    "adresse|golf",
+    "club|shaft|manche"
+  ],
+  "159": [
+    "bassin fixe|bassin stable|bassin immobile",
+    "rotation|tronc",
+    "bassin|pelvis",
+    "complete|complet|deux sens",
+    "10|15"
+  ],
+  "160": [
+    "stork|bassin",
+    "thorax|tronc",
+    "torso|tronc",
+    "bassin stable|bassin fixe|controle",
+    "matrice|rotation"
+  ],
+  "161": [
+    "echauff|prepar",
+    "fatigue|epuis|energie",
+    "adapt|progress|capacite",
+    "douleur|sans forcer|controle"
   ]
 };
