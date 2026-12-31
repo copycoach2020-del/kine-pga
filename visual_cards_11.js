@@ -49,5 +49,15 @@ showSlide=function(index){
  slideIndex=Math.max(0,Math.min(set.length-1,index));
  const v=set[slideIndex];if(!v||!el)return;
  el.innerHTML='<div class="visual-layout"><div class="meta">PRÉPARATION PHYSIQUE &amp; GOLF • MODULE 11 • FICHE '+(slideIndex+1)+'/'+set.length+'</div><h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p>'+svg(v[2])+'<p class="smallnote">Source : syllabus Emmanuel Spies (2026), p. '+esc(v[3])+'. Schémas pédagogiques non à l’échelle.</p></div>';
+ const imagePage=v[2]==="growth"?36:v[2]==="ages"?39:null;
+ if(imagePage){
+  const filename="syllabus/syllabus_page_"+imagePage+".jpg";
+  const picture=document.createElement("figure");
+  picture.style.cssText="margin:15px 0 0";
+  picture.innerHTML='<a href="'+filename+'" target="_blank" rel="noopener"><img src="'+filename+'" loading="eager" alt="Visuel original du syllabus — page '+imagePage+'" style="max-width:100%;width:100%;height:auto;border-radius:8px"></a><figcaption style="font-size:13px;margin-top:5px">Visuel original du syllabus — page '+imagePage+' · Cliquer pour agrandir</figcaption>';
+  const pic=picture.querySelector("img");
+  pic.onerror=()=>{picture.remove();};
+  el.querySelector(".visual-layout").appendChild(picture);
+ }
 };
 })();
