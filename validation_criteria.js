@@ -351,5 +351,58 @@ window.PGA_VALIDATION_CRITERIA={
     "individu|adapt",
     "experience|varie|motrice",
     "communi|ecout"
+  ],
+  "57": [
+    "motiv|invest",
+    "effort|travail",
+    "temps",
+    "resultat"
+  ],
+  "58": [
+    "niveau",
+    "age|generation|matur",
+    "metier|profession|activite",
+    "disponib|contrainte|vari|different|individual"
+  ],
+  "59": [
+    "techni",
+    "physiqu",
+    "mental|menta",
+    "materiel|equipement"
+  ],
+  "60": [
+    "techni",
+    "physiqu",
+    "mental|menta",
+    "materiel|equipement",
+    "evalu|analys|recherch|diagnost"
+  ],
+  "61": [
+    "temps libre|weekend|week end|loisir",
+    "peu d ambition|pas d ambition|court terme|long terme"
+  ],
+  "62": [
+    "quick fix|adapt|solution|parade",
+    "evalu|identif|recherch|frein",
+    "techni",
+    "blessur|risqu|preven"
+  ],
+  "63": [
+    "mobilit|soupless",
+    "trophic|muscul|masse",
+    "antecedent|medical",
+    "schema|moteur|mouvement"
+  ],
+  "64": [
+    "mobilit",
+    "renforc|muscul|force",
+    "explor|mouvement|vari"
+  ],
+  "65": [
+    "serious|t p m m|tpmm|techni",
+    "weekend|week end|quick fix|parade",
+    "senior|age|mobilit",
+    "renforc|muscul",
+    "explor|mouvement"
   ]
 };
