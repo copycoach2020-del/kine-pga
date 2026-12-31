@@ -404,5 +404,43 @@ window.PGA_VALIDATION_CRITERIA={
     "senior|age|mobilit",
     "renforc|muscul",
     "explor|mouvement"
+  ],
+  "66": [
+    "technique|connaissance",
+    "communication|communiquer",
+    "diagnost|analyse|evalu"
+  ],
+  "67": [
+    "observ|evalu|test",
+    "physiqu|capacite|mobilite|limit",
+    "verifi|hypothese|evit|cause|conclu"
+  ],
+  "68": [
+    "squat|accroup"
+  ],
+  "69": [
+    "rotation interne|ri|vers l interieur",
+    "rotation externe|re|vers l exterieur"
+  ],
+  "70": [
+    "thorax|thorac|tronc",
+    "rotation|tourner"
+  ],
+  "71": [
+    "global|plusieurs|multiple",
+    "cheville|hanche|articulation|region",
+    "complet|autre test|approfond|evalu"
+  ],
+  "72": [
+    "thorax|tronc|haut du corps",
+    "rotation|tourner",
+    "bassin|posture|position|protocole"
+  ],
+  "73": [
+    "squat",
+    "rotation interne|interne|ri",
+    "rotation externe|externe|re",
+    "thorax|thorac",
+    "protocole|bareme|limite|complement"
   ]
 };
