@@ -35,7 +35,8 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 <header><h1>Kiné • Préparation physique et golf</h1><p>11 modules dont 10 audios • fiches visuelles • 56 questions ouvertes • 2 examens blancs</p></header>
 <div class="wrap"><nav class="tabs" aria-label="Navigation">
 <button id="tab-modules" onclick="showTab('modules')">11 modules</button>
-<button id="tab-practice" onclick="showTab('practice')">Questions ouvertes</button>
+<button id="tab-practice" onclick="showTab('practice')">Quiz d’entraînement</button>
+<button id="tab-validation" onclick="showTab('validation')">Quiz de validation</button>
 <button id="tab-exam" onclick="showTab('exam')">Examen blanc</button>
 <button id="tab-progress" onclick="showTab('progress')">Progression</button>
 <button id="tab-tracking" onclick="showTab('tracking')">Compte / suivi privé</button>
@@ -43,9 +44,10 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 <main>
 <section id="modules" class="current"><p class="muted">Écoute les modules, puis consulte les fiches de synthèse. Les longues transcriptions ne sont plus affichées. Les exercices et leurs corrigés restent accessibles à la demande.</p>
 <div id="module-list" class="grid"></div><div id="module-detail"></div></section>
-<section id="practice"><div class="card"><h2>Questions ouvertes avec corrigés</h2><p>Réponds sans notes. Clique ensuite sur « Afficher la réponse » : le corrigé n'apparaît que sur demande.</p>
+<section id="practice"><div class="card"><h2>Quiz d’entraînement — questions ouvertes avec corrigés</h2><p>Réponds sans notes. Clique ensuite sur « Afficher la réponse » : le corrigé n'apparaît que sur demande.</p>
 <label>Choisir un module : <select id="filter" onchange="renderQuestions()"><option value="all">Tous les modules</option></select></label>
 <button class="secondary" onclick="onlyErrors()">Réviser les questions à revoir</button></div><div id="question-list"></div></section>
+<section id="validation"><div class="card"><h2>Quiz de validation par module</h2><p>Réponds aux questions sans consulter les corrigés. La note finale apparaît seulement après avoir complété et validé toutes les réponses du module.</p><p class="muted">La correction automatique est indicative et sera examinée par le coach. Les réponses se sauvegardent sur ton appareil et se synchronisent après connexion à ton compte.</p><label for="validation-module">Choisir un module : </label><select id="validation-module"></select><p id="validation-notice" role="status" aria-live="polite"></p></div><div id="validation-content"></div><h3>Mes quiz de validation</h3><div id="validation-overview" class="grid"></div></section>
 <section id="exam"><div class="card"><h2>Examens blancs — questions ouvertes</h2><p>Entraînements non officiels. Réponds d'abord par écrit, puis affiche les corrections.</p><label for="examMode">Choisir le sujet : </label><select id="examMode" onchange="renderExam()"><option value="anatomy">Examen 1 — Anatomie et bases (12 questions)</option><option value="physical">Examen 2 — Qualités physiques (8 questions)</option></select></div><div id="exam-list"></div></section>
 <section id="progress"><div class="card"><h2>Suivi des acquis</h2><p class="muted">0 = à revoir ; 1 = partiel ; 2 = maîtrisé. Le suivi est enregistré sur cet appareil uniquement.</p><div id="stats"></div><div class="actions"><button onclick="exportProgress()">Exporter ma progression</button><button class="secondary" onclick="resetProgress()">Effacer les réponses sur cet appareil</button></div></div></section>
 <section id="tracking"><div id="tracking-content"><div class="card"><h2>Compte / suivi privé</h2><p>Le suivi sécurisé est en cours de chargement. Si ce message reste affiché, la connexion au service n’est pas encore active.</p></div></div><p id="tracking-status" role="status" aria-live="polite"></p></section>
@@ -124,7 +126,7 @@ function openModule(n){
  '<hr><h3>Fiches visuelles complémentaires</h3><p class="muted">Les fiches suivent approximativement les étapes de l’audio. Consultation conseillée à l’arrêt, pas à vélo.</p><div id="slide-view" class="slide"></div>'+(n===3?'':diagram(n))+
  '<div class="actions"><button id="slide-prev" class="secondary" onclick="showSlide(slideIndex-1)">← Précédente</button><button id="slide-next" class="secondary" onclick="showSlide(slideIndex+1)">Suivante →</button></div>'+(n===3?diagram(n):'')+
  ''+
- '</div>'+syllabusOriginalGallery(n)+'<div class="card"><hr><h3>Vérifier ses acquis</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">Faire les questions du module '+n+'</button></div>';
+ '</div>'+syllabusOriginalGallery(n)+'<div class="card"><hr><h3>Quiz d’entraînement</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">S’entraîner sur le module '+n+'</button><button class="secondary" onclick="openValidation('+n+')">Passer le quiz de validation</button></div>';
  slideIndex=0;showSlide(0);
  if(n===11){
    const audio=document.getElementById("moduleAudio");
@@ -178,4 +180,4 @@ renderModules();renderQuestions();renderExam();showTab("modules");
     if(viewport)viewport.scrollTop=0;
   };
 })();
-</script><script src="tracking_config.js"></script><script src="tracking.js"></script></body></html>
+</script><script src="tracking_config.js"></script><script src="tracking.js"></script><script src="validation_criteria.js"></script><script src="validation.js"></script></body></html>
