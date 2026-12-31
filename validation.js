@@ -24,7 +24,7 @@ function view(n){
  const host=document.getElementById("validation-content");if(!host)return;
  const q=qsFor(n),rec=getRec(n),done=!!rec.submittedAt,complete=q.filter(x=>answered(rec,x)).length;
  const summary=done?'<div class="card"><h3>Validation terminée</h3><div style="font-size:30px;font-weight:800">'+esc(String(rec.score20).replace(".",","))+' / 20</div><p>'+esc(String(rec.percent))+' % · '+q.length+' questions rendues</p><p class="muted">Note automatique indicative, calculée sur la présence des notions clés. Les formulations équivalentes et le raisonnement peuvent nécessiter une relecture du coach.</p><p>Les réponses enregistrées ne sont plus modifiables. Aucun corrigé n’est affiché dans ce quiz.</p></div>':
- '<div class="card"><p><b>'+complete+' / '+q.length+' réponses saisies</b></p><p class="muted">Réponds avec tes propres mots. Chaque question doit être complétée avant validation ; la note est révélée à la fin. Le collage et le glisser-déposer de texte sont bloqués dans les champs, mais cela ne garantit pas l’absence d’aides extérieures.</p></div>';
+ '<div class="card"><p><b class="validation-completion">'+complete+' / '+q.length+' réponses saisies</b></p><p class="muted">Réponds avec tes propres mots. Chaque question doit être complétée avant validation ; la note est révélée à la fin. Le collage et le glisser-déposer de texte sont bloqués dans les champs, mais cela ne garantit pas l’absence d’aides extérieures.</p></div>';
  const fields=q.map((item,i)=>{
   const response=String(rec.answers[item.n]||"");
   return '<article class="card"><span class="tag">Question '+(i+1)+' / '+q.length+' — syllabus p. '+esc(item.page)+'</span><h3>'+esc(item.question)+'</h3>'+
@@ -78,6 +78,18 @@ function open(n){
  renderOverview();select.value=String(n);
  view(n);
 }
+const originalRenderStats=renderStats;
+renderStats=function(){
+ originalRenderStats();
+ const host=document.getElementById("stats");
+ if(!host)return;
+ const results=modules.map(m=>{
+  const rec=valData()[m.n];
+  if(!rec?.submittedAt)return '<p><b>Module '+m.n+' — validation :</b> non terminée</p>';
+  return '<p><b>Module '+m.n+' — validation :</b> '+esc(String(rec.score20).replace(".",","))+' / 20 (note automatique indicative)</p>';
+ }).join("");
+ host.insertAdjacentHTML("beforeend",'<hr><h3>Quiz de validation — résultats</h3>'+results);
+};
 window.openValidation=open;
 const select=document.getElementById("validation-module");
 if(select){select.addEventListener("change",()=>view(Number(select.value)));renderOverview();view(1);}
