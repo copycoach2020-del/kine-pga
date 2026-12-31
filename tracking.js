@@ -147,6 +147,27 @@ function dashboardCard(r){
  const visited=Object.values(data.__modules||{}).filter(x=>x&&x.openedAt).length;
  const studied=Object.values(data.__modules||{}).filter(x=>x&&x.studied).length;
  let ts="";try{ts=new Date(r.updated_at).toLocaleString("fr-FR")}catch(_){}
+ const validations=data.__validation&&typeof data.__validation==="object"?data.__validation:{};
+ const validRows=modules.map(m=>{
+  const quiz=validations[m.n];
+  if(!quiz)return '';
+  const count=questions.filter(q=>q.mod===m.n).length;
+  const submitted=!!quiz.submittedAt;
+  const completed=questions.filter(q=>q.mod===m.n&&String(quiz.answers?.[q.n]||"").trim()).length;
+  if(!submitted)return '<div style="border-top:1px solid #d5e4df;padding:11px 0"><b>Module '+m.n+' — '+safe(m.title)+'</b><p class="muted">Quiz en cours : '+completed+'/'+count+' réponses. Aucune note avant validation.</p></div>';
+  const items=questions.filter(q=>q.mod===m.n).map(q=>{
+   const userText=String(quiz.answers?.[q.n]||"");
+   const grade=Array.isArray(quiz.grades)?quiz.grades.find(item=>item.id===q.n):null;
+   const percentage=grade&&typeof grade.score==="number"?Math.round(grade.score*100)+" % des notions clés détectées":"Non déterminé";
+   return '<div style="padding:12px 0;border-top:1px solid #d5e4df"><b>'+safe(q.question)+'</b><p style="white-space:pre-wrap">'+safe(userText||"Aucune réponse")+'</p><small>'+safe(percentage)+'</small></div>';
+  }).join("");
+  return '<details style="margin:12px 0;border-top:1px solid #d5e4df;padding:10px 0"><summary><b>Module '+m.n+' — '+safe(m.title)+'</b> · <strong>'+safe(quiz.score20)+'/20</strong> ('+safe(quiz.percent)+' %) · Validé</summary>'+items+'</details>';
+ }).join("");
+ const scores=Object.values(validations).filter(v=>v&&v.submittedAt&&typeof v.score20==="number");
+ const average=scores.length?(scores.reduce((sum,v)=>sum+v.score20,0)/scores.length).toFixed(1):"—";
+ const validationSummary='<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">'+metric("Quiz de validation terminés",scores.length+"/"+modules.length)+metric("Moyenne indicative des validations",average+(scores.length?"/20":""))+'</div>'+
+ '<p class="muted">Les notes automatiques repèrent des notions clés. Une relecture humaine est nécessaire pour apprécier les réponses libres.</p>'+
+ (validRows||'<p>Aucun quiz de validation commencé.</p>');
  const moduleDetails=modules.map(m=>{
   const qs=questions.filter(q=>q.mod===m.n);
   const items=qs.map(q=>{
@@ -161,7 +182,7 @@ function dashboardCard(r){
   const contents=questions.filter(q=>data[prefix+q.n]?.text).map(q=>'<p><b>'+safe(q.question)+'</b><span style="display:block;white-space:pre-wrap">'+safe(data[prefix+q.n].text)+'</span><small>'+safe(rowGrade(data[prefix+q.n].grade))+'</small></p>').join("");
   return '<details><summary>'+label+' : '+questions.filter(q=>data[prefix+q.n]?.text).length+' réponse(s)</summary>'+contents+'</details>';
  }).join("");
- return '<article class="card"><h3>'+safe(r.student_label||"Étudiant")+'</h3><p class="muted">Dernière synchronisation : '+safe(ts)+'</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+metric("Modules ouverts",visited+"/"+modules.length)+metric("Modules marqués étudiés",studied+"/"+modules.length)+metric("Réponses rédigées",answered+"/"+questions.length)+metric("Questions maîtrisées",mastered+"/"+questions.length)+'</div><h4>Détail par module</h4>'+moduleDetails+'<h4>Examens blancs</h4>'+examDetails+'</article>';
+ return '<article class="card"><h3>'+safe(r.student_label||"Étudiant")+'</h3><p class="muted">Dernière synchronisation : '+safe(ts)+'</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+metric("Modules ouverts",visited+"/"+modules.length)+metric("Modules marqués étudiés",studied+"/"+modules.length)+metric("Réponses rédigées",answered+"/"+questions.length)+metric("Questions maîtrisées",mastered+"/"+questions.length)+'</div><h4>Quiz de validation — suivi prioritaire</h4>'+validationSummary+'<h4>Entraînement et autoévaluations</h4>'+moduleDetails+'<h4>Examens blancs</h4>'+examDetails+'</article>';
 }
 async function refreshCoach(){
  const panel=document.getElementById("coach-dashboard");
