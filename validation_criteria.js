@@ -585,5 +585,61 @@ window.PGA_VALIDATION_CRITERIA={
     "style|different",
     "efficac|resultat|objectif",
     "adapt|individu|evalu|hypothese"
+  ],
+  "100": [
+    "perte de posture|loss of posture",
+    "s|lordose",
+    "c|cyphose",
+    "flat shoulder",
+    "early extension"
+  ],
+  "101": [
+    "flexion|cheville|hanche",
+    "rotation|epaule|thorax",
+    "dissoci|haut|bas",
+    "force|stabilite|tronc|bassin"
+  ],
+  "102": [
+    "hyperlordose|lordose",
+    "lower crossed|lower"
+  ],
+  "103": [
+    "hypercyphose|cyphose",
+    "upper crossed|upper",
+    "extension thorac|thorax"
+  ],
+  "104": [
+    "epaule|grand dorsal|postero lateral",
+    "thorax|thorac",
+    "dissoci"
+  ],
+  "105": [
+    "flexion|cheville|hanche",
+    "rotation interne|ri|gauche",
+    "force|stabilite|tronc|bassin"
+  ],
+  "106": [
+    "gauche",
+    "rotation interne|ri",
+    "droitier"
+  ],
+  "107": [
+    "s|lordose",
+    "lower",
+    "c|cyphose",
+    "upper"
+  ],
+  "108": [
+    "observ|decri",
+    "test|evalu|verifi",
+    "mobilite|rotation|flexion",
+    "dissociation|stabilite|force",
+    "pas|hypothese|adapt"
+  ],
+  "109": [
+    "flexion|cheville|hanche",
+    "force|stabilite|tronc|bassin",
+    "rotation interne|ri|gauche",
+    "rotation|epaule|thorax|dissociation"
   ]
 };
