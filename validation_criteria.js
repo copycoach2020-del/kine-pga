@@ -487,5 +487,54 @@ window.PGA_VALIDATION_CRITERIA={
     "protocole|bareme|seuil",
     "pas|sans|absence|non",
     "interpret|pruden|contexte|demonstra"
+  ],
+  "82": [
+    "grip strength|prehension|poigne",
+    "detente verticale|saut vertical|vertical jump",
+    "seated chest throw|chest throw",
+    "sit up and throw|sit up",
+    "baseline toss|baseline"
+  ],
+  "83": [
+    "force|prehension|poigne",
+    "main|grip",
+    "puissance|explosif|ne mesure pas"
+  ],
+  "84": [
+    "vertical|saut|detente",
+    "membres inferieurs|jambes",
+    "explosiv|impulsion"
+  ],
+  "85": [
+    "assis|assise|seated",
+    "lancer|throw",
+    "poitrine|chest",
+    "haut du corps|membres superieurs|bras"
+  ],
+  "86": [
+    "redressement|sit up|abdomin",
+    "tronc|buste",
+    "lancer|throw"
+  ],
+  "87": [
+    "baseline toss|baseline",
+    "protocole|position|materiel|bareme",
+    "cours|professeur|demonstra"
+  ],
+  "88": [
+    "identique|comparab|similaire|meme",
+    "consigne|materiel|echauffement|condition|protocole",
+    "compar|evolution|interpret"
+  ],
+  "89": [
+    "technique|contact|coordination",
+    "materiel|mental|physique|multifactor",
+    "distance|vitesse|swing"
+  ],
+  "90": [
+    "grip strength|prehension",
+    "vertical|detente|saut",
+    "seated chest throw|chest throw|lancer",
+    "force|explos|puissance|membre"
   ]
 };
