@@ -697,5 +697,69 @@ window.PGA_VALIDATION_CRITERIA={
     "observ|constat|technique",
     "cause|hypothese|multifactor",
     "test|evaluer|verifier"
+  ],
+  "120": [
+    "hanging back|hanging",
+    "reverse spine angle|reverse",
+    "over the top|over top"
+  ],
+  "121": [
+    "hanche gauche|gauche",
+    "mobilit",
+    "stabilit",
+    "dissoci|haut|bas",
+    "jambe droite|droite|force"
+  ],
+  "122": [
+    "rotation interne|ri",
+    "hanche droite|droite",
+    "dissoci",
+    "tronc|bassin|stabilit|force"
+  ],
+  "123": [
+    "hanche|mobilit",
+    "thorax|thorac",
+    "dissoci",
+    "jambes|stabilit"
+  ],
+  "124": [
+    "casting|scooping",
+    "chicken wing"
+  ],
+  "125": [
+    "poignet|mobilit",
+    "avant bras|grip|prehension|force",
+    "bas du corps"
+  ],
+  "126": [
+    "epaule droite|droite",
+    "rotation externe|re",
+    "epaule gauche|gauche|postero",
+    "bras gauche|force",
+    "bas du corps"
+  ],
+  "127": [
+    "hanging|gauche",
+    "hanche gauche|gauche",
+    "reverse|droite",
+    "rotation interne|ri"
+  ],
+  "128": [
+    "hypothese|possible|multifactor|ne prouve|pas automatiquement",
+    "observ|analyse",
+    "test|verifi|evalu"
+  ],
+  "129": [
+    "observ",
+    "hypothese|question",
+    "test|evalu|verifi",
+    "adapt|individual",
+    "bas du corps"
+  ],
+  "130": [
+    "dissoci|haut|bas",
+    "mobilit",
+    "stabilit",
+    "differen|specifi|region|hanche|tronc"
   ]
 };
