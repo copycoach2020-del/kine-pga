@@ -641,5 +641,61 @@ window.PGA_VALIDATION_CRITERIA={
     "force|stabilite|tronc|bassin",
     "rotation interne|ri|gauche",
     "rotation|epaule|thorax|dissociation"
+  ],
+  "110": [
+    "sway",
+    "lateral|deplacement|translation",
+    "arriere|droit",
+    "backswing|montee"
+  ],
+  "111": [
+    "slide",
+    "lateral|deplacement|translation",
+    "cible|avant|gauche",
+    "downswing|descente"
+  ],
+  "112": [
+    "droite|droit",
+    "rotation interne|ri",
+    "hanche"
+  ],
+  "113": [
+    "gauche",
+    "rotation interne|ri",
+    "hanche"
+  ],
+  "114": [
+    "rotation interne|ri",
+    "droite",
+    "dissoci|haut|bas",
+    "stabil|lateral|fessier"
+  ],
+  "115": [
+    "rotation interne|ri",
+    "gauche",
+    "dissoci|haut|bas",
+    "stabil|lateral|fessier"
+  ],
+  "116": [
+    "dissoci|haut|bas",
+    "stabil|lateral",
+    "fessier"
+  ],
+  "117": [
+    "sway|arriere|backswing",
+    "droite",
+    "slide|cible|downswing",
+    "gauche"
+  ],
+  "118": [
+    "rotation interne|ri|hanche",
+    "dissoci|bassin|tronc",
+    "stabil|lateral",
+    "observ|hypothese|tester|evaluer"
+  ],
+  "119": [
+    "observ|constat|technique",
+    "cause|hypothese|multifactor",
+    "test|evaluer|verifier"
   ]
 };
