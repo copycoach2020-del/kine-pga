@@ -42,9 +42,9 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 @media(max-width:650px){.modcard .module-content{padding:14px 16px 16px}}
 </style>
 </head><body>
-<header><h1>Kiné • Préparation physique et golf</h1><p>19 modules dont 12 audios • fiches visuelles • 130 questions ouvertes • 2 examens blancs</p></header>
+<header><h1>Kiné • Préparation physique et golf</h1><p>20 modules dont 12 audios • fiches visuelles • 140 questions ouvertes • 2 examens blancs</p></header>
 <div class="wrap"><nav class="tabs" aria-label="Navigation">
-<button id="tab-modules" onclick="showTab('modules')">19 modules</button>
+<button id="tab-modules" onclick="showTab('modules')">20 modules</button>
 <button id="tab-practice" onclick="showTab('practice')">Quiz d’entraînement</button>
 <button id="tab-validation" onclick="showTab('validation')">Quiz de validation</button>
 <button id="tab-exam" onclick="showTab('exam')">Examen blanc</button>
@@ -64,7 +64,7 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 </main>
 <section class="card"><h3>Sources et limites</h3><p>Référence principale : syllabus <i>Préparation physique et golf</i>, Emmanuel Spies, pages 3 à 23. Les questions d'entraînement sont reformulées à partir de ce support. Les exemples et interprétations pédagogiques ne sont pas des questions officiellement confirmées.</p></section>
 </div><footer>Parcours pédagogique Kiné PGA • version restaurée • le cours audio reste accessible sans écran</footer>
-<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script src="questions_11.js"></script><script src="questions_12.js"></script><script src="questions_13.js"></script><script src="questions_14.js"></script><script src="questions_15.js"></script><script src="questions_16.js"></script><script src="questions_17.js"></script><script src="questions_18.js"></script><script src="questions_19.js"></script><script>
+<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script src="questions_11.js"></script><script src="questions_12.js"></script><script src="questions_13.js"></script><script src="questions_14.js"></script><script src="questions_15.js"></script><script src="questions_16.js"></script><script src="questions_17.js"></script><script src="questions_18.js"></script><script src="questions_19.js"></script><script src="questions_20.js"></script><script>
 /* Vignettes vectorielles originales des modules Kiné PGA.
    Dessins pédagogiques schématiques sans dépendance d'image extérieure. */
 (function(){
@@ -99,7 +99,8 @@ const visuals={
  16:()=>person(80,51,.84)+person(250,51,.84)+path("M123 114 Q165 45 212 115",c.gold,6)+txt(165,27,"CORPS ↔ SWING",16,c.gold)+txt(165,160,"STYLE • EFFICACITÉ",13,c.white),
  17:()=>person(87,58,.8)+person(241,58,.8)+txt(165,26,"POSTURE",18,c.gold)+txt(165,161,"S • C • EARLY EXTENSION",13,c.white),
  18:()=>person(105,54,.85)+person(230,54,.85)+path("M142 110 L184 110 L177 102 M184 110 L177 118",c.gold,6)+txt(165,26,"SWAY / SLIDE",17,c.gold)+txt(165,163,"BASSIN • HANCHES",13,c.white),
- 19:()=>person(103,56,.82)+person(232,56,.82)+txt(165,27,"SWING : DÉFAUTS",15,c.gold)+txt(165,161,"TRONC • BRAS • HANCHES",13,c.white)
+ 19:()=>person(103,56,.82)+person(232,56,.82)+txt(165,27,"SWING : DÉFAUTS",15,c.gold)+txt(165,161,"TRONC • BRAS • HANCHES",13,c.white),
+ 20:()=>person(103,56,.82)+person(232,56,.82)+txt(165,27,"ÉCHAUFFEMENT",17,c.gold)+txt(165,162,"PRÉPARER • MOBILISER",13,c.white)
 };
 window.pgaModuleThumbnail=function(moduleNumber){
  const draw=visuals[moduleNumber]||visuals[1];
@@ -126,7 +127,8 @@ const modules=[
 {"n":16,"title":"Lien entre le corps et le swing","pages":"49–54","objective":"Séquence cinématique, diversité des styles, efficacité et comparaison Ernie Els / Jim Furyk."},
 {"n":17,"title":"Analyse du swing : défauts de posture","pages":"55–56","objective":"Perte de posture, postures en S/C, Flat Shoulder Plane et Early Extension : facteurs physiques possibles."},
 {"n":18,"title":"Analyse du swing : Sway et Slide","pages":"57–58","objective":"Déplacements latéraux, rotation interne des hanches, dissociation et stabilité latérale."},
-{"n":19,"title":"Analyse du swing : mouvements combinés et haut du corps","pages":"59–62","objective":"Hanging Back, Reverse Spine Angle, Over the Top, Casting/Scooping et Chicken Wing."}
+{"n":19,"title":"Analyse du swing : mouvements combinés et haut du corps","pages":"59–62","objective":"Hanging Back, Reverse Spine Angle, Over the Top, Casting/Scooping et Chicken Wing."},
+{"n":20,"title":"Échauffement : buts et effets","pages":"63–65","objective":"Préparer le corps sans fatigue excessive, température, réactivité neuromusculaire, articulations et prévention."}
 ];
 const slides={
 1:[["Objectifs du cours","Comprendre le corps ; faire le lien corps-swing ; évaluer les capacités de base ; appliquer quelques exercices correctifs."],["Caractéristiques du swing","Selon le syllabus : 69 muscles, 13 articulations, environ 1,5 seconde et trois plans de l’espace."]],
@@ -263,6 +265,7 @@ function openModule(n){
  if(n===17){const a=document.getElementById("moduleAudio");a.hidden=true;a.insertAdjacentHTML("beforebegin",'<p class="status" id="audio-17-status">Enregistrement audio à venir. Les fiches et les quiz sont accessibles.</p>');fetch("audios/module_17.mp3",{method:"HEAD",cache:"no-cache"}).then(r=>{if(r.ok&&currentModule===17){a.hidden=false;const note=document.getElementById("audio-17-status");if(note)note.textContent="Enregistrement personnel disponible.";}}).catch(()=>{});}
  if(n===18){const a=document.getElementById("moduleAudio");a.hidden=true;a.insertAdjacentHTML("beforebegin",'<p class="status" id="audio-18-status">Enregistrement audio à venir. Les fiches et les quiz sont accessibles.</p>');fetch("audios/module_18.mp3",{method:"HEAD",cache:"no-cache"}).then(r=>{if(r.ok&&currentModule===18){a.hidden=false;const note=document.getElementById("audio-18-status");if(note)note.textContent="Enregistrement personnel disponible.";}}).catch(()=>{});}
  if(n===19){const a=document.getElementById("moduleAudio");a.hidden=true;a.insertAdjacentHTML("beforebegin",'<p class="status" id="audio-19-status">Enregistrement audio à venir. Les fiches et les quiz sont accessibles.</p>');fetch("audios/module_19.mp3",{method:"HEAD",cache:"no-cache"}).then(r=>{if(r.ok&&currentModule===19){a.hidden=false;const note=document.getElementById("audio-19-status");if(note)note.textContent="Enregistrement personnel disponible.";}}).catch(()=>{});}
+ if(n===20){const a=document.getElementById("moduleAudio");a.hidden=true;a.insertAdjacentHTML("beforebegin",'<p class="status" id="audio-20-status">Enregistrement audio à venir. Les fiches et les quiz sont accessibles.</p>');fetch("audios/module_20.mp3",{method:"HEAD",cache:"no-cache"}).then(r=>{if(r.ok&&currentModule===20){a.hidden=false;const note=document.getElementById("audio-20-status");if(note)note.textContent="Enregistrement personnel disponible.";}}).catch(()=>{});}
  document.getElementById("module-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function startModuleQuestions(n){document.getElementById("filter").value=String(n);showTab("practice");renderQuestions()}
@@ -288,7 +291,7 @@ function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
 document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script src="visual_cards_12.js"></script><script src="visual_cards_13.js"></script><script src="visual_cards_14.js"></script><script src="visual_cards_15.js"></script><script src="visual_cards_16.js"></script><script src="visual_cards_17.js"></script><script src="visual_cards_18.js"></script><script src="visual_cards_19.js"></script><script>
+</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script src="visual_cards_12.js"></script><script src="visual_cards_13.js"></script><script src="visual_cards_14.js"></script><script src="visual_cards_15.js"></script><script src="visual_cards_16.js"></script><script src="visual_cards_17.js"></script><script src="visual_cards_18.js"></script><script src="visual_cards_19.js"></script><script src="visual_cards_20.js"></script><script>
 /* Adapter les commandes au début et à la fin de chaque jeu de fiches. */
 (function(){
   const previousShowSlide=showSlide;
