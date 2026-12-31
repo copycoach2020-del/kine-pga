@@ -1,0 +1,355 @@
+/* Critères explicites d'une correction automatique indicative des réponses libres.
+ Chaque chaîne est une notion requise ; les variantes sont séparées par |. */
+window.PGA_VALIDATION_CRITERIA={
+  "1": [
+    "comprend|connaissan|corps",
+    "lien|relation",
+    "swing",
+    "evalu|test|capacite",
+    "exercice|correctif"
+  ],
+  "2": [
+    "69",
+    "13",
+    "1.5|1,5|une seconde et demie",
+    "3 plan|trois plan"
+  ],
+  "3": [
+    "techni",
+    "physiqu",
+    "muscl|articul|mouv"
+  ],
+  "4": [
+    "osseu|squelet",
+    "articul",
+    "muscul"
+  ],
+  "5": [
+    "souti|charpente|structure",
+    "proteg|protection",
+    "sanguin|sang|moelle",
+    "calcium",
+    "minerau|mineral"
+  ],
+  "6": [
+    "union|relie|jonction",
+    "os|osseu|cartilag",
+    "solide|fibreuse",
+    "synovial"
+  ],
+  "7": [
+    "recouvr|surfac",
+    "cartilag",
+    "epaisseur|pression",
+    "non vascular|pas vascular|sans vaisseau"
+  ],
+  "8": [
+    "labrum|bourrelet",
+    "epaule|hanche",
+    "menisqu",
+    "genou",
+    "disqu",
+    "temporo|mandibul"
+  ],
+  "9": [
+    "manchon|enveloppe|entoure",
+    "fibreu",
+    "synovial"
+  ],
+  "10": [
+    "fibreu|resistant",
+    "unit|relie|unissent",
+    "limit|restrein|frein|stabil"
+  ],
+  "11": [
+    "lisse",
+    "involontair|non volontair|autonome",
+    "cardiaqu",
+    "squelett|stri",
+    "mouvement"
+  ],
+  "12": [
+    "mobilis|stabilis|mouvement",
+    "tendon",
+    "fibre",
+    "faisceau",
+    "fascia|conjonctif",
+    "nerf|vaisseau"
+  ],
+  "13": [
+    "contractil|contracter",
+    "excitabil|stimula|electri",
+    "extensibil|etir",
+    "elastic|revien|reprend"
+  ],
+  "14": [
+    "type i|i lente|i lent",
+    "iia|ii a",
+    "iib|ii b|iix|ii x",
+    "100",
+    "50",
+    "25",
+    "fatig"
+  ],
+  "15": [
+    "type i|fibres i",
+    "iib|ii b|iix|ii x",
+    "aerobie",
+    "anaerobie",
+    "eleve|faible"
+  ],
+  "16": [
+    "rapide|vite|vitesse",
+    "iia|iib|iix|ii a|ii b|ii x",
+    "anaerob",
+    "endur|fatigue|type i"
+  ],
+  "17": [
+    "cook",
+    "boyle"
+  ],
+  "18": [
+    "mobilit",
+    "stabilit",
+    "region|articul|altern|domin",
+    "principe|grille|schem"
+  ],
+  "19": [
+    "observ",
+    "mobilit",
+    "stabilit",
+    "test|evalu|verifi"
+  ],
+  "20": [
+    "anteversion",
+    "retroversion",
+    "profondeur|cavite|socket",
+    "angle|col femoral"
+  ],
+  "21": [
+    "coupe|cuiss",
+    "muscl|masse",
+    "variabil|different|compar",
+    "age|activit"
+  ],
+  "22": [
+    "differen|variabil|individualis",
+    "anatom|physiqu",
+    "adapt",
+    "amplitude|mouvement|capacite"
+  ],
+  "23": [
+    "cartilag",
+    "recouvre|surfac",
+    "ligament",
+    "relie|unit|limite"
+  ],
+  "24": [
+    "contractil|contracter",
+    "extensibil|etirer",
+    "elastic|reven|retour"
+  ],
+  "25": [
+    "endur",
+    "soupl|mobilit",
+    "coordina|stabilit",
+    "force",
+    "vitesse",
+    "resistan"
+  ],
+  "26": [
+    "effort|activite",
+    "longue|duree|prolonge",
+    "fatigue",
+    "recuper"
+  ],
+  "27": [
+    "respira|oxygene",
+    "cardiovascul|circulat|sanguin",
+    "muscul"
+  ],
+  "28": [
+    "amplitude",
+    "articul",
+    "compens",
+    "variabil",
+    "controle|limite"
+  ],
+  "29": [
+    "mecan",
+    "neurolog",
+    "chimi"
+  ],
+  "30": [
+    "enchain|sequence|organis",
+    "precis|geste",
+    "dissoci",
+    "releas|liber"
+  ],
+  "31": [
+    "boug|rotat|tourne",
+    "tronc|thorax",
+    "bassin|hanche",
+    "stabil|control"
+  ],
+  "32": [
+    "force",
+    "apprentiss|moteur",
+    "vestibul"
+  ],
+  "33": [
+    "force|maintenir|deplacer",
+    "masse|effort",
+    "sol|base",
+    "posture|angle",
+    "puissance",
+    "repartition"
+  ],
+  "34": [
+    "masse muscul|musculatur",
+    "coordination|neuromuscul",
+    "rigid|soupless"
+  ],
+  "35": [
+    "minimum de temps|rapid|vite",
+    "club",
+    "balle",
+    "distance"
+  ],
+  "36": [
+    "controle",
+    "fibre rapid",
+    "coordination|neuromuscul"
+  ],
+  "37": [
+    "resist",
+    "effort|travail",
+    "court|courte",
+    "endur",
+    "longue|continu"
+  ],
+  "38": [
+    "endur",
+    "rapid|fibre",
+    "swing|peu d.interet",
+    "anaerob",
+    "muscul"
+  ],
+  "39": [
+    "endur",
+    "mobilit|soupl",
+    "coordination|stabilit",
+    "force",
+    "vitesse",
+    "resist"
+  ],
+  "40": [
+    "mobilit",
+    "stabilit",
+    "force",
+    "puissance",
+    "endur"
+  ],
+  "41": [
+    "mobilit",
+    "stabilit",
+    "force",
+    "puissance",
+    "endur|base"
+  ],
+  "42": [
+    "force",
+    "effort|deplacer|maintenir|contraction",
+    "puissance",
+    "rapid|vite|temps"
+  ],
+  "43": [
+    "mobilit|amplitude",
+    "stabilit|controle",
+    "mouvement|swing"
+  ],
+  "44": [
+    "junior|jeune",
+    "serious",
+    "weekend|week end",
+    "senior|age"
+  ],
+  "45": [
+    "relation",
+    "nerveux|sens|locomoteur",
+    "nutrition",
+    "respir|digest|circul",
+    "reproduction|reproduct",
+    "genital"
+  ],
+  "46": [
+    "synarthrose|suture",
+    "trochoide|atlas|axis",
+    "enarthrose|epaule|hanche",
+    "condylienne|poignet",
+    "trochleenne|coude",
+    "arthrodie|plane"
+  ],
+  "47": [
+    "mobilit|amplitude",
+    "coordination|stabilit",
+    "force|vitesse",
+    "observ|photo|mesure|suppos"
+  ],
+  "48": [
+    "junior",
+    "serious",
+    "weekend",
+    "senior"
+  ],
+  "49": [
+    "chronolog|annee|meme age",
+    "biolog|matur",
+    "croiss"
+  ],
+  "50": [
+    "experience|varie|motrice",
+    "specialisation",
+    "corporel|developpement",
+    "fenetre|opportunite"
+  ],
+  "51": [
+    "4-7",
+    "11-13",
+    "6-9",
+    "13-16"
+  ],
+  "52": [
+    "4-7",
+    "9-12",
+    "6-9",
+    "11-14"
+  ],
+  "53": [
+    "11-14",
+    "16-20",
+    "13-16",
+    "18-22"
+  ],
+  "54": [
+    "force",
+    "pic de croissance|pic",
+    "12-18",
+    "puissance",
+    "16-20",
+    "18-22"
+  ],
+  "55": [
+    "mini adulte|mini-adulte|pas un adulte",
+    "competit|resultat",
+    "communi",
+    "parent"
+  ],
+  "56": [
+    "chronolog|age",
+    "matur|biolog|croissance",
+    "individu|adapt",
+    "experience|varie|motrice",
+    "communi|ecout"
+  ]
+};
