@@ -42,9 +42,9 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 @media(max-width:650px){.modcard .module-content{padding:14px 16px 16px}}
 </style>
 </head><body>
-<header><h1>Kiné • Préparation physique et golf</h1><p>12 modules dont 11 audios • fiches visuelles • 65 questions ouvertes • 2 examens blancs</p></header>
+<header><h1>Kiné • Préparation physique et golf</h1><p>13 modules dont 12 audios • fiches visuelles • 73 questions ouvertes • 2 examens blancs</p></header>
 <div class="wrap"><nav class="tabs" aria-label="Navigation">
-<button id="tab-modules" onclick="showTab('modules')">12 modules</button>
+<button id="tab-modules" onclick="showTab('modules')">13 modules</button>
 <button id="tab-practice" onclick="showTab('practice')">Quiz d’entraînement</button>
 <button id="tab-validation" onclick="showTab('validation')">Quiz de validation</button>
 <button id="tab-exam" onclick="showTab('exam')">Examen blanc</button>
@@ -64,7 +64,7 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 </main>
 <section class="card"><h3>Sources et limites</h3><p>Référence principale : syllabus <i>Préparation physique et golf</i>, Emmanuel Spies, pages 3 à 23. Les questions d'entraînement sont reformulées à partir de ce support. Les exemples et interprétations pédagogiques ne sont pas des questions officiellement confirmées.</p></section>
 </div><footer>Parcours pédagogique Kiné PGA • version restaurée • le cours audio reste accessible sans écran</footer>
-<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script src="questions_11.js"></script><script src="questions_12.js"></script><script>
+<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script src="questions_11.js"></script><script src="questions_12.js"></script><script src="questions_13.js"></script><script>
 /* Vignettes vectorielles originales des modules Kiné PGA.
    Dessins pédagogiques schématiques sans dépendance d'image extérieure. */
 (function(){
@@ -92,7 +92,8 @@ const visuals={
  9:()=>path("M51 118 L123 118 L172 54",c.gold,7)+fill("M172 54 l-6 28 -13 -12 z",c.gold)+[0,1,2].map((i)=>line(60+i*13,57,98+i*13,57,c.blue,4)).join("")+circle(222,107,30,c.mint)+txt(222,112,"V",22,c.ink)+txt(244,156,"VITESSE",14,c.white),
  10:()=>rect(70,119,200,23,c.mint)+rect(93,92,155,22,c.blue)+rect(116,65,111,22,c.gold)+rect(142,39,59,21,c.pink)+txt(170,153,"ENDURANCE",12,c.ink)+txt(171,54,"P",14,c.ink),
  11:()=>person(110,75,.73)+person(212,57,1.1)+line(72,159,257,159,c.mint,4)+txt(165,34,"CROISSANCE",16,c.gold),
- 12:()=>person(80,60,.75)+person(168,55,.82)+person(248,66,.72)+txt(165,29,"3 PROFILS",16,c.gold)+txt(165,160,"TPMM • QUICK FIX • SENIOR",13,c.white)
+ 12:()=>person(80,60,.75)+person(168,55,.82)+person(248,66,.72)+txt(165,29,"3 PROFILS",16,c.gold)+txt(165,160,"TPMM • QUICK FIX • SENIOR",13,c.white),
+ 13:()=>person(97,57,.83)+line(174,100,212,100,c.gold,5)+circle(242,100,27,c.mint)+circle(242,100,17,c.ink)+txt(242,105,"✓",19,c.white)+txt(160,29,"TESTING",17,c.gold)+txt(165,161,"SQUAT • HANCHES • THORAX",13,c.white)
 };
 window.pgaModuleThumbnail=function(moduleNumber){
  const draw=visuals[moduleNumber]||visuals[1];
@@ -112,7 +113,8 @@ const modules=[
 {"n":9,"title":"Vitesse et résistance","pages":"31–32","objective":"Vitesse de club, différence endurance/résistance, limites."},
 {"n":10,"title":"Préparation physique spécifique au golf","pages":"33–34","objective":"Mobilité, stabilité, force, puissance, endurance et types de joueurs."},
 {"n":11,"title":"Les juniors : croissance et préparation physique","pages":"34–40","objective":"Âge biologique, croissance, fenêtres d’opportunité et principes d’entraînement chez les juniors."},
-{"n":12,"title":"Profils de golfeurs : Serious, Weekend et Seniors","pages":"41–43","objective":"Adapter l’entraînement : analyse TPMM, Quick Fix, mobilité et renforcement des seniors."}
+{"n":12,"title":"Profils de golfeurs : Serious, Weekend et Seniors","pages":"41–43","objective":"Adapter l’entraînement : analyse TPMM, Quick Fix, mobilité et renforcement des seniors."},
+{"n":13,"title":"Testing de base : tests de mobilité","pages":"44–46","objective":"Trois qualités du coach, squat global, rotations interne/externe de hanche et rotations du thorax."}
 ];
 const slides={
 1:[["Objectifs du cours","Comprendre le corps ; faire le lien corps-swing ; évaluer les capacités de base ; appliquer quelques exercices correctifs."],["Caractéristiques du swing","Selon le syllabus : 69 muscles, 13 articulations, environ 1,5 seconde et trois plans de l’espace."]],
@@ -198,6 +200,18 @@ function openModule(n){
      }
    }).catch(()=>{});
  }
+ if(n===13){
+   const audio=document.getElementById("moduleAudio");
+   audio.hidden=true;
+   audio.insertAdjacentHTML("beforebegin",'<p id="audio-13-status" class="status">Enregistrement audio à venir. Les fiches visuelles et les quiz sont accessibles dès maintenant.</p>');
+   fetch("audios/module_13.mp3",{method:"HEAD",cache:"no-cache"}).then(r=>{
+     if(r.ok && currentModule===13){
+       audio.hidden=false;
+       const note=document.getElementById("audio-13-status");
+       if(note)note.textContent="Enregistrement personnel disponible.";
+     }
+   }).catch(()=>{});
+ }
  document.getElementById("module-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function startModuleQuestions(n){document.getElementById("filter").value=String(n);showTab("practice");renderQuestions()}
@@ -223,7 +237,7 @@ function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
 document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script src="visual_cards_12.js"></script><script>
+</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script src="visual_cards_12.js"></script><script src="visual_cards_13.js"></script><script>
 /* Adapter les commandes au début et à la fin de chaque jeu de fiches. */
 (function(){
   const previousShowSlide=showSlide;
