@@ -32,9 +32,9 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 @media(max-width:650px){#slide-view{height:510px;min-height:510px}}
 </style>
 </head><body>
-<header><h1>Kiné • Préparation physique et golf</h1><p>10 modules audio • fiches visuelles • 47 questions ouvertes • 2 examens blancs</p></header>
+<header><h1>Kiné • Préparation physique et golf</h1><p>11 modules dont 10 audios • fiches visuelles • 56 questions ouvertes • 2 examens blancs</p></header>
 <div class="wrap"><nav class="tabs" aria-label="Navigation">
-<button id="tab-modules" onclick="showTab('modules')">10 modules</button>
+<button id="tab-modules" onclick="showTab('modules')">11 modules</button>
 <button id="tab-practice" onclick="showTab('practice')">Questions ouvertes</button>
 <button id="tab-exam" onclick="showTab('exam')">Examen blanc</button>
 <button id="tab-progress" onclick="showTab('progress')">Progression</button>
@@ -52,7 +52,7 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 </main>
 <section class="card"><h3>Sources et limites</h3><p>Référence principale : syllabus <i>Préparation physique et golf</i>, Emmanuel Spies, pages 3 à 23. Les questions d'entraînement sont reformulées à partir de ce support. Les exemples et interprétations pédagogiques ne sont pas des questions officiellement confirmées.</p></section>
 </div><footer>Parcours pédagogique Kiné PGA • version restaurée • le cours audio reste accessible sans écran</footer>
-<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script>
+<script src="questions.js"></script><script src="questions_7_10.js"></script><script src="questions_audit.js"></script><script src="questions_11.js"></script><script>
 const modules=[
 {n:1,title:"Introduction : pourquoi préparer le corps du golfeur ?",pages:"3–6",objective:"Les quatre objectifs et les quatre chiffres du swing."},
 {n:2,title:"Le corps humain et les os",pages:"7–10",objective:"Les systèmes du corps et les cinq rôles des os."},
@@ -63,7 +63,8 @@ const modules=[
 {"n":7,"title":"Endurance et mobilité","pages":"25–28","objective":"Définitions, avantages et limites de l’endurance et de la mobilité."},
 {"n":8,"title":"Coordination, stabilité et force","pages":"29–30","objective":"Séquence du swing, dissociation, force et facteurs limitants."},
 {"n":9,"title":"Vitesse et résistance","pages":"31–32","objective":"Vitesse de club, différence endurance/résistance, limites."},
-{"n":10,"title":"Préparation physique spécifique au golf","pages":"33–34","objective":"Mobilité, stabilité, force, puissance, endurance et types de joueurs."}
+{"n":10,"title":"Préparation physique spécifique au golf","pages":"33–34","objective":"Mobilité, stabilité, force, puissance, endurance et types de joueurs."},
+{"n":11,"title":"Les juniors : croissance et préparation physique","pages":"34–40","objective":"Âge biologique, croissance, fenêtres d’opportunité et principes d’entraînement chez les juniors."}
 ];
 const slides={
 1:[["Objectifs du cours","Comprendre le corps ; faire le lien corps-swing ; évaluer les capacités de base ; appliquer quelques exercices correctifs."],["Caractéristiques du swing","Selon le syllabus : 69 muscles, 13 articulations, environ 1,5 seconde et trois plans de l’espace."]],
@@ -124,7 +125,20 @@ function openModule(n){
  '<div class="actions"><button id="slide-prev" class="secondary" onclick="showSlide(slideIndex-1)">← Précédente</button><button id="slide-next" class="secondary" onclick="showSlide(slideIndex+1)">Suivante →</button></div>'+(n===3?diagram(n):'')+
  ''+
  '</div>'+syllabusOriginalGallery(n)+'<div class="card"><hr><h3>Vérifier ses acquis</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">Faire les questions du module '+n+'</button></div>';
- slideIndex=0;showSlide(0);document.getElementById("module-detail").scrollIntoView({behavior:"smooth",block:"start"});
+ slideIndex=0;showSlide(0);
+ if(n===11){
+   const audio=document.getElementById("moduleAudio");
+   audio.hidden=true;
+   audio.insertAdjacentHTML("beforebegin",'<p id="audio-11-status" class="status">Enregistrement personnel à venir. Les fiches et les questions sont déjà accessibles.</p>');
+   fetch("audios/module_11.mp3",{method:"HEAD",cache:"no-cache"}).then(r=>{
+     if(r.ok && currentModule===11){
+       audio.hidden=false;
+       const note=document.getElementById("audio-11-status");
+       if(note)note.textContent="Enregistrement personnel disponible.";
+     }
+   }).catch(()=>{});
+ }
+ document.getElementById("module-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function startModuleQuestions(n){document.getElementById("filter").value=String(n);showTab("practice");renderQuestions()}
 function card(q,prefix){
@@ -149,7 +163,7 @@ function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
 document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script>
+</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script>
 /* Adapter les commandes au début et à la fin de chaque jeu de fiches. */
 (function(){
   const previousShowSlide=showSlide;
