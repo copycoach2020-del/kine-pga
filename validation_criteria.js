@@ -813,5 +813,68 @@ window.PGA_VALIDATION_CRITERIA={
     "articul|mouvemen",
     "neuromuscul|reactiv",
     "progress|adapt"
+  ],
+  "141": [
+    "cervical stars|cervical",
+    "flexion|extension debout",
+    "palm press",
+    "shoulder external|rotation externe|epaule",
+    "pelvic tilt|bassin"
+  ],
+  "142": [
+    "flexion|extension",
+    "rotation|droite|gauche",
+    "diagonal|clavicule",
+    "10|15"
+  ],
+  "143": [
+    "menton",
+    "clavicule droite|droite",
+    "haut|gauche"
+  ],
+  "144": [
+    "debout",
+    "bras droit|droit",
+    "haut|lever",
+    "bras gauche|gauche",
+    "arriere|alterner",
+    "10|15"
+  ],
+  "145": [
+    "paume|main",
+    "poignet|rotation",
+    "interieur|exterieur|haut",
+    "avant bras|contact",
+    "10|15"
+  ],
+  "146": [
+    "adresse|golf posture",
+    "bras|pouce|bas",
+    "coude|epaule",
+    "avant bras|vertical"
+  ],
+  "147": [
+    "rotation externe|externe",
+    "epaule",
+    "pouce|arriere",
+    "10|15"
+  ],
+  "148": [
+    "adresse|golf",
+    "club|support|appui",
+    "bassin",
+    "creuser|enrouler|inclinaison",
+    "10|15"
+  ],
+  "149": [
+    "cervical stars|cervical",
+    "shoulder external|epaule",
+    "pelvic tilt|bassin"
+  ],
+  "150": [
+    "progress|douceur|adapt",
+    "douleur|sans forcer",
+    "amplitude|capacite",
+    "10|15"
   ]
 };
