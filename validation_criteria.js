@@ -536,5 +536,54 @@ window.PGA_VALIDATION_CRITERIA={
     "vertical|detente|saut",
     "seated chest throw|chest throw|lancer",
     "force|explos|puissance|membre"
+  ],
+  "91": [
+    "corps",
+    "swing",
+    "mouvement|capacite|relation|lien"
+  ],
+  "92": [
+    "chronolog|ordre|sequenc|temps",
+    "mouvement|vitesse|rotat|segment",
+    "bassin|thorax|bras|club"
+  ],
+  "93": [
+    "bassin|pelvis",
+    "thorax|tronc",
+    "bras|arm",
+    "club"
+  ],
+  "94": [
+    "differen|vari|plusieurs|unique",
+    "style|mouvement|forme",
+    "joueur|morpholog|physique|capacite|technique"
+  ],
+  "95": [
+    "style|forme|apparence",
+    "efficac|resultat|objectif|performance",
+    "pas necessairement|different|pas toujours|ne suffit"
+  ],
+  "96": [
+    "ernie els|els",
+    "jim furyk|furyk",
+    "sequenc|courbe|graphi|cinemati"
+  ],
+  "97": [
+    "graphi|courbe|isol",
+    "pas|sans|impossible|non|ne suffit",
+    "cause|diagnost|blessure|defaut",
+    "contexte|mesur|test|evalu"
+  ],
+  "98": [
+    "analys|observ",
+    "swing|geste|mouvement",
+    "tpi|mytpi|vue|angle|image",
+    "protocole|prudence|pas de diagnostic|interpre"
+  ],
+  "99": [
+    "observ|compar|analy",
+    "style|different",
+    "efficac|resultat|objectif",
+    "adapt|individu|evalu|hypothese"
   ]
 };
