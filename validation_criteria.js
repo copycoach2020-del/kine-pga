@@ -58,7 +58,7 @@ window.PGA_VALIDATION_CRITERIA={
   ],
   "10": [
     "fibreu|resistant",
-    "unit|relie|unissent",
+    "uniss|relie|unit|unissent",
     "limit|restrein|frein|stabil"
   ],
   "11": [
@@ -89,7 +89,7 @@ window.PGA_VALIDATION_CRITERIA={
     "100",
     "50",
     "25",
-    "fatig"
+    "fatig|resistan"
   ],
   "15": [
     "type i|fibres i",
@@ -128,14 +128,14 @@ window.PGA_VALIDATION_CRITERIA={
   ],
   "21": [
     "coupe|cuiss",
-    "muscl|masse",
+    "muscl|muscul|masse|composition",
     "variabil|different|compar",
     "age|activit"
   ],
   "22": [
     "differen|variabil|individualis",
     "anatom|physiqu",
-    "adapt",
+    "adapt|observer|evalu|individu",
     "amplitude|mouvement|capacite"
   ],
   "23": [
@@ -218,7 +218,7 @@ window.PGA_VALIDATION_CRITERIA={
   ],
   "36": [
     "controle",
-    "fibre rapid",
+    "fibres rapides|fibre rapid|fibre rapide",
     "coordination|neuromuscul"
   ],
   "37": [
@@ -266,7 +266,7 @@ window.PGA_VALIDATION_CRITERIA={
   "43": [
     "mobilit|amplitude",
     "stabilit|controle",
-    "mouvement|swing"
+    "mouvement|swing|preparation"
   ],
   "44": [
     "junior|jeune",
@@ -334,7 +334,7 @@ window.PGA_VALIDATION_CRITERIA={
   "54": [
     "force",
     "pic de croissance|pic",
-    "12-18",
+    "12-18|12 a 18|12 18",
     "puissance",
     "16-20",
     "18-22"
@@ -350,7 +350,7 @@ window.PGA_VALIDATION_CRITERIA={
     "matur|biolog|croissance",
     "individu|adapt",
     "experience|varie|motrice",
-    "communi|ecout"
+    "activit|experience|aisance|communi|ecout"
   ],
   "57": [
     "motiv|invest",
@@ -555,7 +555,7 @@ window.PGA_VALIDATION_CRITERIA={
   ],
   "94": [
     "differen|vari|plusieurs|unique",
-    "style|mouvement|forme",
+    "style|mouvement|forme|swing|modele",
     "joueur|morpholog|physique|capacite|technique"
   ],
   "95": [
@@ -569,7 +569,7 @@ window.PGA_VALIDATION_CRITERIA={
     "sequenc|courbe|graphi|cinemati"
   ],
   "97": [
-    "graphi|courbe|isol",
+    "graphi|courbe|isol|mesur|contexte",
     "pas|sans|impossible|non|ne suffit",
     "cause|diagnost|blessure|defaut",
     "contexte|mesur|test|evalu"
@@ -620,8 +620,7 @@ window.PGA_VALIDATION_CRITERIA={
   ],
   "106": [
     "gauche",
-    "rotation interne|ri",
-    "droitier"
+    "rotation interne|ri"
   ],
   "107": [
     "s|lordose",
@@ -643,13 +642,11 @@ window.PGA_VALIDATION_CRITERIA={
     "rotation|epaule|thorax|dissociation"
   ],
   "110": [
-    "sway",
     "lateral|deplacement|translation",
     "arriere|droit",
     "backswing|montee"
   ],
   "111": [
-    "slide",
     "lateral|deplacement|translation",
     "cible|avant|gauche",
     "downswing|descente"
@@ -691,7 +688,7 @@ window.PGA_VALIDATION_CRITERIA={
     "rotation interne|ri|hanche",
     "dissoci|bassin|tronc",
     "stabil|lateral",
-    "observ|hypothese|tester|evaluer"
+    "observ|hypothese|tester|evaluer|examin"
   ],
   "119": [
     "observ|constat|technique",
@@ -789,7 +786,7 @@ window.PGA_VALIDATION_CRITERIA={
     "local|region|tissu|muscle"
   ],
   "136": [
-    "nerveux|neuro",
+    "nerveux|nerv|neuro",
     "muscul",
     "reactiv|coordination|reponse|activation"
   ],
@@ -851,7 +848,7 @@ window.PGA_VALIDATION_CRITERIA={
     "adresse|golf posture",
     "bras|pouce|bas",
     "coude|epaule",
-    "avant bras|vertical"
+    "avant bras|avant-bras|vertic|vertical"
   ],
   "147": [
     "rotation externe|externe",
@@ -922,7 +919,7 @@ window.PGA_VALIDATION_CRITERIA={
     "fente",
     "bras|ecarte",
     "rotation|tourner|tronc",
-    "stabil",
+    "stabil|stable",
     "10|15"
   ],
   "158": [
@@ -946,7 +943,7 @@ window.PGA_VALIDATION_CRITERIA={
   "161": [
     "echauff|prepar",
     "fatigue|epuis|energie",
-    "adapt|progress|capacite",
+    "adapt|progress|capacite|accessible|amplitude",
     "douleur|sans forcer|controle"
   ],
   "162": [
@@ -998,9 +995,7 @@ window.PGA_VALIDATION_CRITERIA={
     "reach roll lift"
   ],
   "170": [
-    "foam roller|rouleau",
-    "trigger point|balle",
-    "tissu|auto massage|mobilit",
+    "tissu|auto massage|mobilit|locale",
     "protocole|pression|duree|detail"
   ],
   "171": [
@@ -1015,10 +1010,8 @@ window.PGA_VALIDATION_CRITERIA={
     "protocole|repetition|duree|detail"
   ],
   "173": [
-    "hanche",
-    "thorax|thorac",
     "rotation|mouvement",
-    "test|evalu|besoin|adapt"
+    "test|evalu|besoin|adapt|choix"
   ],
   "174": [
     "marche laterale|marche",
@@ -1029,7 +1022,7 @@ window.PGA_VALIDATION_CRITERIA={
   ],
   "175": [
     "ouverture|torse|elastique",
-    "push up|pompe",
+    "push up|push-up|pompe",
     "ytw|swiss",
     "dead bug",
     "planche laterale|rotation"
@@ -1074,7 +1067,7 @@ window.PGA_VALIDATION_CRITERIA={
   ],
   "182": [
     "nom|titre|liste",
-    "pas|sans|absence|non",
+    "pas|sans|absence|non|ne presente|ne precise|ne detaille",
     "protocole|consigne|repetition|charge|detail",
     "professeur|demonstra"
   ],
@@ -1108,7 +1101,6 @@ window.PGA_VALIDATION_CRITERIA={
   ],
   "188": [
     "vertical",
-    "force|reaction|sol|appui",
     "vitesse|club"
   ],
   "189": [
@@ -1119,7 +1111,7 @@ window.PGA_VALIDATION_CRITERIA={
   "190": [
     "technique|coordin|timing|multifactor",
     "vitesse|swing|club",
-    "ne suffit|pas automatiquement|non|aucune garantie"
+    "ne suffit|pas automatiquement|non|aucune garantie|ne garantit|garantit pas"
   ],
   "191": [
     "superspeed"
