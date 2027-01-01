@@ -52,7 +52,18 @@ small{color:var(--muted)}.status{padding:12px;background:#eaf6f0;border-radius:9
 <button id="tab-tracking" onclick="showTab('tracking')">Compte / suivi privé</button>
 </nav>
 <main>
-<section id="modules" class="current"><p class="muted">Écoute les modules, puis consulte les fiches de synthèse. Les longues transcriptions ne sont plus affichées. Les exercices et leurs corrigés restent accessibles à la demande.</p>
+<section id="modules" class="current"><p class="muted">Écoute les modules, puis consulte les fiches de synthèse. Les longues transcriptions ne sont plus affichées. Les exercices et leurs corrigés restent accessibles à la demande.</p><details class="card" style="margin:12px 0 20px"><summary style="cursor:pointer;font-weight:800;font-size:17px">🎯 Révision finale — 6 priorités pour l’examen</summary>
+<p class="muted">Ordre de révision proposé à partir du syllabus et des tuyaux de préparation ; il ne s’agit pas d’un barème officiel.</p>
+<ol style="line-height:1.75">
+<li><strong>Corps ↔ swing :</strong> Sway/Slide, Early Extension, perte de posture, S/C, Flat Shoulder Plane, Hanging Back, Reverse Spine Angle, Over the Top et Chicken Wing. Savoir formuler des hypothèses physiques sans établir de causalité automatique.</li>
+<li><strong>Tests physiques :</strong> squat, rotation interne/externe des hanches, rotation thoracique, dissociation, chaîne postérieure et cinq Power Tests.</li>
+<li><strong>Qualités physiques :</strong> six qualités de base ; distinguer mobilité, stabilité, force, puissance et vitesse ; mémoriser le modèle Mobilité → Stabilité → Force → Puissance (endurance en base).</li>
+<li><strong>Échauffement :</strong> quatre buts, trois effets, principes et exercices.</li>
+<li><strong>Profils de golfeurs :</strong> junior, Serious Golfer, Weekend Warrior et senior ; adapter les choix aux capacités et objectifs.</li>
+<li><strong>Exercices et transfert :</strong> choisir une famille de mobilité/stabilité, associer un exercice adapté et réévaluer ; connaître le protocole Overspeed des pages 85–90.</li>
+</ol>
+<p><strong>Méthode pour répondre à une mise en situation :</strong> 1. Nommer le défaut technique → 2. Citer les limitations possibles du cours → 3. Proposer les tests pertinents → 4. Choisir un exercice adapté → 5. Vérifier la réponse du joueur et réintégrer au swing.</p>
+<p class="muted">Les « tuyaux » sont des recommandations de révision, pas des questions officielles confirmées.</p></details>
 <div id="module-list" class="grid"></div><div id="module-detail"></div></section>
 <section id="practice"><div class="card"><h2>Quiz d’entraînement — questions ouvertes avec corrigés</h2><p>Réponds sans notes. Clique ensuite sur « Afficher la réponse » : le corrigé n'apparaît que sur demande.</p>
 <label>Choisir un module : <select id="filter" onchange="renderQuestions()"><option value="all">Tous les modules</option></select></label>
@@ -203,6 +214,7 @@ function openModule(n){
  slideIndex=0;showSlide(0);
  if(n===23 && window.renderExerciseDemos23)window.renderExerciseDemos23();
  if(n===24 && window.renderFamilyOverview24)window.renderFamilyOverview24();
+ if(n===25 && window.renderOverspeed25)window.renderOverspeed25();
  if(n===11){
    const audio=document.getElementById("moduleAudio");
    audio.hidden=true;
@@ -309,7 +321,7 @@ function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
 document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="mock_exam_questions.js"></script><script src="mock_exam_app.js?v=20270101b"></script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script src="visual_cards_12.js"></script><script src="visual_cards_13.js"></script><script src="visual_cards_14.js"></script><script src="visual_cards_15.js"></script><script src="visual_cards_16.js"></script><script src="visual_cards_17.js"></script><script src="visual_cards_18.js"></script><script src="visual_cards_19.js"></script><script src="visual_cards_20.js"></script><script src="visual_cards_21.js"></script><script src="visual_cards_22.js"></script><script src="visual_cards_23.js"></script><script src="visual_cards_24.js?v=20270101b"></script><script src="visual_cards_25.js?v=20270101-audit"></script><script src="exercise_demos_23.js"></script><script>
+</script><script src="mock_exam_questions.js"></script><script src="mock_exam_app.js?v=20270101b"></script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script src="visual_cards_12.js"></script><script src="visual_cards_13.js"></script><script src="visual_cards_14.js"></script><script src="visual_cards_15.js"></script><script src="visual_cards_16.js"></script><script src="visual_cards_17.js"></script><script src="visual_cards_18.js"></script><script src="visual_cards_19.js"></script><script src="visual_cards_20.js"></script><script src="visual_cards_21.js"></script><script src="visual_cards_22.js"></script><script src="visual_cards_23.js"></script><script src="visual_cards_24.js?v=20270101b"></script><script src="visual_cards_25.js?v=20270101-audit"></script><script src="overspeed_tables_25.js"></script><script src="exercise_demos_23.js"></script><script>
 /* Adapter les commandes au début et à la fin de chaque jeu de fiches. */
 (function(){
   const previousShowSlide=showSlide;
