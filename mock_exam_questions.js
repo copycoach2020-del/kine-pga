@@ -540,12 +540,13 @@ window.PGA_MOCK_EXAMS={
     {
       "id": 20,
       "type": "Théorie",
-      "question": "Quelles sont les trois qualités d'un coach présentées dans le module Testing de base ?",
-      "answer": "Observer précisément le swing, comprendre les capacités physiques et relier les observations aux tests : suivre les formulations exactes du support pour leur énumération.",
+      "question": "Quel est le principe du modèle Joint by Joint et donne deux exemples de régions plutôt mobiles ou stables ?",
+      "answer": "Le modèle distingue des besoins dominants de mobilité et de stabilité selon les articulations : hanches et thorax plutôt mobiles, genoux et région lombaire plutôt stables ; toutes les régions doivent aussi être contrôlées.",
       "criteria": [
-        "observ|regard",
-        "capacite|physique|test",
-        "lien|relier|interpre|analys"
+        "mobilit",
+        "stabilit",
+        "hanche|thorax",
+        "genou|lombaire"
       ]
     },
     {
