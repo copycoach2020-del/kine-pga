@@ -948,5 +948,76 @@ window.PGA_VALIDATION_CRITERIA={
     "fatigue|epuis|energie",
     "adapt|progress|capacite",
     "douleur|sans forcer|controle"
+  ],
+  "162": [
+    "cheville",
+    "thorax|thorac|colonne",
+    "hanche",
+    "epaule"
+  ],
+  "163": [
+    "foam roller|rouleau",
+    "mollet",
+    "dorsiflexion",
+    "elastique",
+    "search and destroy"
+  ],
+  "164": [
+    "dorsiflexion",
+    "pied",
+    "jambe|tibia|avant"
+  ],
+  "165": [
+    "foam roller|rouleau",
+    "open book",
+    "rotation thorac|thorax",
+    "flexion laterale",
+    "reachback"
+  ],
+  "166": [
+    "thorax|thorac",
+    "rotation",
+    "flexion laterale|inclinaison",
+    "mobilit"
+  ],
+  "167": [
+    "foam roller|rouleau",
+    "fessier",
+    "windshield|wipper|wiper",
+    "starfish",
+    "90/90|90 90|frc",
+    "stork"
+  ],
+  "168": [
+    "hanche",
+    "90/90|90 90",
+    "frc|rotation|mobilite"
+  ],
+  "169": [
+    "trigger point|balle",
+    "reach roll lift"
+  ],
+  "170": [
+    "foam roller|rouleau",
+    "trigger point|balle",
+    "tissu|auto massage|mobilit",
+    "protocole|pression|duree|detail"
+  ],
+  "171": [
+    "open book|thorax",
+    "windshield|hanche",
+    "stork|hanche",
+    "reach roll lift|epaule"
+  ],
+  "172": [
+    "non|pas|individual|adapt",
+    "besoin|capacite|douleur",
+    "protocole|repetition|duree|detail"
+  ],
+  "173": [
+    "hanche",
+    "thorax|thorac",
+    "rotation|mouvement",
+    "test|evalu|besoin|adapt"
   ]
 };
