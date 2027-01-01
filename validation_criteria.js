@@ -1019,5 +1019,81 @@ window.PGA_VALIDATION_CRITERIA={
     "thorax|thorac",
     "rotation|mouvement",
     "test|evalu|besoin|adapt"
+  ],
+  "174": [
+    "marche laterale|marche",
+    "saut|bond",
+    "stork",
+    "rotation|torse|tronc",
+    "bande|stabil|jambe"
+  ],
+  "175": [
+    "ouverture|torse|elastique",
+    "push up|pompe",
+    "ytw|swiss",
+    "dead bug",
+    "planche laterale|rotation"
+  ],
+  "176": [
+    "bridge|pont",
+    "2 jambe|deux jambe",
+    "frog",
+    "1 jambe|une jambe",
+    "figure 4|figure four"
+  ],
+  "177": [
+    "planche 2 coudes|planche deux coudes|planche de face",
+    "statique",
+    "jambes",
+    "shoulder tap",
+    "planche laterale",
+    "bassin|abd"
+  ],
+  "178": [
+    "hollow",
+    "sequence|serie|gainage"
+  ],
+  "179": [
+    "step up",
+    "planche|dissociation",
+    "laterale|rotation",
+    "pelvic tilt|bassin",
+    "dos|couche",
+    "4 pattes|quatre pattes",
+    "debout"
+  ],
+  "180": [
+    "dos|couche",
+    "4 pattes|quatre pattes",
+    "debout"
+  ],
+  "181": [
+    "rnt sway|sway/slide|sway|slide",
+    "rnt early|early extension",
+    "gravity fit|gravityfit"
+  ],
+  "182": [
+    "nom|titre|liste",
+    "pas|sans|absence|non",
+    "protocole|consigne|repetition|charge|detail",
+    "professeur|demonstra"
+  ],
+  "183": [
+    "sans appui|sans support|equilibre",
+    "supported|avec appui|mur|driver"
+  ],
+  "184": [
+    "observ|analyse",
+    "evalu|test|verifi",
+    "adapt|chois",
+    "hypothese|cause|ne prouve"
+  ],
+  "185": [
+    "inferieur|jambe|membre",
+    "superieur|bras|epaule",
+    "fessier|bridge",
+    "gainage|planche|hollow",
+    "dissoci|bassin|tronc",
+    "swing|integration"
   ]
 };
