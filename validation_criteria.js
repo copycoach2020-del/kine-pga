@@ -59,7 +59,7 @@ window.PGA_VALIDATION_CRITERIA={
   "10": [
     "fibreu|resistant",
     "uniss|relie|unit|unissent",
-    "limit|restrein|frein|stabil"
+    "limit|restrein|restreign|frein|stabil"
   ],
   "11": [
     "lisse",
