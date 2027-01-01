@@ -1095,5 +1095,62 @@ window.PGA_VALIDATION_CRITERIA={
     "gainage|planche|hollow",
     "dissoci|bassin|tronc",
     "swing|integration"
+  ],
+  "186": [
+    "sol|ground|reaction",
+    "force|appui|utilisation",
+    "vitesse|club"
+  ],
+  "187": [
+    "sol|ground",
+    "force|reaction",
+    "pousse|action|appui|oppos"
+  ],
+  "188": [
+    "vertical",
+    "force|reaction|sol|appui",
+    "vitesse|club"
+  ],
+  "189": [
+    "pliometr|saut|rebond",
+    "pied|chaque pied",
+    "protocole|repetition|details|precise"
+  ],
+  "190": [
+    "technique|coordin|timing|multifactor",
+    "vitesse|swing|club",
+    "ne suffit|pas automatiquement|non|aucune garantie"
+  ],
+  "191": [
+    "superspeed"
+  ],
+  "192": [
+    "3|trois",
+    "semaine",
+    "10|dix",
+    "15|quinze",
+    "minute"
+  ],
+  "193": [
+    "10|dix",
+    "%|pourcent|pour cent",
+    "6|six",
+    "semaine"
+  ],
+  "194": [
+    "indicati|annonce|non garanti|pas garanti|variable|pas automatique",
+    "mesur|resultat|joueur|verifi"
+  ],
+  "195": [
+    "sol|reaction|appui",
+    "vitesse|superspeed|swing",
+    "complement|differen|specifi"
+  ],
+  "196": [
+    "vertical|ground|sol",
+    "superspeed|vitesse",
+    "3|trois",
+    "10|15",
+    "garanti|indicati|variable|annonce"
   ]
 };
