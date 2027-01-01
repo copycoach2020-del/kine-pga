@@ -20,7 +20,15 @@ function score(q,response){
 }
 const tag=e=>'<span class="tag">'+esc(e)+'</span>';
 function feedback(id,q,g,a){
- return '<div class="answer" style="margin-top:12px"><strong>Correction indicative</strong><p>'+esc(q.answer)+'</p><p><strong>Repérage automatique :</strong> '+g.matched+'/'+g.total+' groupes de mots-clés détectés. Résultat indicatif : '+(g.grade===2?"Maîtrisé":g.grade===1?"Partiel":"À revoir")+'.</p><p><small>La correction par mots-clés peut sous-évaluer une formulation juste ou manquer une erreur conceptuelle. La réponse doit être relue par le coach.</small></p></div>';
+ const points=Number.isFinite(g.score)?g.score:score(q,a).score;
+ const noted=(Math.round(points*100)/100).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const correct=(q.criteria||[]).map(group=>({label:String(group).split("|")[0],found:String(group).split("|").some(alt=>matchVariant(clean(a),alt))}));
+ return '<div class="answer" style="margin-top:12px" aria-label="Résultat et corrigé de la question '+q.id+'">'+
+ '<p style="font-size:18px;margin:0 0 10px"><strong>Points obtenus : '+noted+' / 1</strong> <small>(correction automatique indicative)</small></p>'+
+ '<h4 style="margin:10px 0 6px">Réponse attendue</h4><p>'+esc(q.answer)+'</p>'+
+ '<p><strong>Notions repérées :</strong> '+g.matched+' / '+g.total+' critères détectés.</p>'+
+ '<ul style="padding-left:22px">'+correct.map(item=>'<li>'+(item.found?'✓ ':'○ ')+esc(item.label)+(item.found?' — repéré':' — non repéré automatiquement')+'</li>').join("")+'</ul>'+
+ '<p><small>Les mots-clés ne permettent pas de juger entièrement une réponse rédigée. Une correction humaine peut modifier les points, notamment si les concepts sont correctement expliqués avec d’autres termes.</small></p></div>';
 }
 const count=(rec,qs)=>qs.filter(q=>String(rec.answers[q.id]||"").trim().length>=10).length;
 const header=(id,qs,rec)=>{
@@ -28,7 +36,7 @@ const header=(id,qs,rec)=>{
  const submitted=!!rec.submittedAt;
  return '<div class="card"><h3>Sujet '+id+' — '+n+' questions</h3>'+
  '<div class="actions">'+tag(qs.filter(x=>x.type==="Théorie").length+" théoriques")+tag(qs.filter(x=>x.type==="Mise en situation").length+" pratiques")+tag(done+"/"+n+" réponses rédigées")+'</div>'+
- '<p class="muted">Réponses libres ; vocabulaire technique attendu. Les corrigés et la note ne sont révélés qu’après remise complète. Chaque question a le même poids (1/25).</p>'+
+ '<p class="muted">Réponses libres ; vocabulaire technique attendu. Les corrigés et la note ne sont révélés qu’après remise complète. Chaque question vaut 1 point, soit un total de 25 points converti sur 20.</p>'+
  (submitted?'<p class="status"><strong>Examen remis — '+Number(rec.score20).toFixed(1)+'/20 (indicatif).</strong> Le résultat n’est pas une correction humaine.</p>':
  '<p class="status">Examen en cours. Les réponses se sauvegardent automatiquement et se synchronisent après connexion au compte.</p>')+
  '</div>';
@@ -47,7 +55,7 @@ function render(){
       (submitted?feedback(id,q,grade||score(q,response),response):'')+'</article>';
  });
  html+='<div class="card" id="mock-bottom">'+(submitted?
- '<p><strong>Note indicative : '+Number(rec.score20).toFixed(1)+'/20.</strong> '+(rec.attempts?.length||1)+' tentative(s) conservée(s).</p>'+
+ '<p><strong>Note indicative : '+Number(rec.score20).toFixed(1)+'/20</strong> · '+(rec.grades||[]).reduce((sum,g)=>sum+(Number(g.score)||0),0).toFixed(2)+'/25 points. '+(rec.attempts?.length||1)+' tentative(s) conservée(s).</p>'+
  '<button type="button" id="mock-new">Recommencer un nouvel examen</button>':
  '<p>'+count(rec,qs)+' / '+qs.length+' réponses suffisamment renseignées (au moins 10 caractères par question).</p>'+
  '<button type="button" id="mock-submit" '+(count(rec,qs)===qs.length?"":"disabled")+' >Remettre l’examen complet et voir la note</button>')+
