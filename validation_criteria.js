@@ -1152,5 +1152,45 @@ window.PGA_VALIDATION_CRITERIA={
     "3|trois",
     "10|15",
     "garanti|indicati|variable|annonce"
+  ],
+  "197": [
+    "3|trois",
+    "cycle",
+    "5|cinq",
+    "niveau",
+    "maintien|preparation|ramp|primary|travail"
+  ],
+  "198": [
+    "niveau 1|level 1",
+    "niveau 2|level 2",
+    "5|cinq",
+    "3|trois",
+    "maintien",
+    "1|une fois|une seance"
+  ],
+  "199": [
+    "39",
+    "57",
+    "54",
+    "niveau|level"
+  ],
+  "200": [
+    "step change|step-change",
+    "heel stomp",
+    "double step|double-step",
+    "max out|normal"
+  ],
+  "201": [
+    "sprint",
+    "wind up|wind-up",
+    "happy gilmore",
+    "double step|double-step",
+    "max out"
+  ],
+  "202": [
+    "60|soixante",
+    "90|quatre vingt dix",
+    "lourd|heavy",
+    "adapt|prud|douleur|individual"
   ]
 };
