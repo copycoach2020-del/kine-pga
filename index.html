@@ -199,6 +199,7 @@ function openModule(n){
  '</div>'+syllabusOriginalGallery(n)+'<div class="card"><hr><h3>Quiz d’entraînement</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">S’entraîner sur le module '+n+'</button><button class="secondary" onclick="openValidation('+n+')">Passer le quiz de validation</button></div>';
  slideIndex=0;showSlide(0);
  if(n===23 && window.renderExerciseDemos23)window.renderExerciseDemos23();
+ if(n===24 && window.renderFamilyOverview24)window.renderFamilyOverview24();
  if(n===11){
    const audio=document.getElementById("moduleAudio");
    audio.hidden=true;
