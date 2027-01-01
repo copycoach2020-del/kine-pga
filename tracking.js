@@ -191,7 +191,7 @@ function dashboardCard(r){
    const content=qs.map(q=>{
     const written=String((latest.answers||{})[q.id]||"");
     const grade=(latest.grades||[]).find(g=>g.id===q.id);
-    return '<div style="border-top:1px solid #d5e4df;padding:9px 0"><b>Question '+q.id+' — '+safe(q.question)+'</b><p style="white-space:pre-wrap">'+safe(written||"Non renseignée")+'</p><small>'+safe(q.type)+' · '+safe(grade?grade.matched+"/"+grade.total+" notions détectées":"Non corrigé")+'</small></div>';
+    return '<div style="border-top:1px solid #d5e4df;padding:9px 0"><b>Question '+q.id+' — '+safe(q.question)+'</b><p style="white-space:pre-wrap">'+safe(written||"Non renseignée")+'</p><small>'+safe(q.type)+' · '+safe(grade?(Number(grade.score)||0).toFixed(2)+"/1 point · "+grade.matched+"/"+grade.total+" critères détectés":"Non corrigé")+'</small></div>';
    }).join("");
    info='<p><b>Dernière note indicative : '+safe(Number(latest.score20).toFixed(1))+'/20</b> · '+attempts.length+' tentative(s) terminée(s)</p>'+
      '<details><summary>Consulter les 25 réponses et les éléments repérés</summary>'+content+'</details>';
