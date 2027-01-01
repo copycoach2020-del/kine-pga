@@ -114,7 +114,7 @@ function attachModuleTracking(id){
   }
  });
 }
-function localAnswersExist(){return Object.keys(store).some(k=>/^[qep]\d+$/.test(k)||k==="__modules");}
+function localAnswersExist(){return Object.keys(store).some(k=>/^[qep]\d+$/.test(k)||k==="__modules"||k==="__validation"||k==="__mockExams");}
 function backupLocal(){
  if(localAnswersExist()){try{localStorage.setItem("pga_kine_backup_avant_synchro_"+Date.now(),JSON.stringify(store))}catch(_){}}
 }
@@ -178,10 +178,30 @@ function dashboardCard(r){
   const record=(data.__modules||{})[m.n]||{};
   return '<details style="margin:10px 0"><summary><b>Module '+m.n+'</b> · '+qs.filter(q=>(data["q"+q.n]||{}).grade===2).length+'/'+qs.length+' maîtrisées · '+(record.studied?"étudié":record.openedAt?"ouvert":"non ouvert")+'</summary>'+items+'</details>';
  }).join("");
- const examDetails=[["Examen 1","e"],["Examen 2","p"]].map(([label,prefix])=>{
-  const contents=questions.filter(q=>data[prefix+q.n]?.text).map(q=>'<p><b>'+safe(q.question)+'</b><span style="display:block;white-space:pre-wrap">'+safe(data[prefix+q.n].text)+'</span><small>'+safe(rowGrade(data[prefix+q.n].grade))+'</small></p>').join("");
-  return '<details><summary>'+label+' : '+questions.filter(q=>data[prefix+q.n]?.text).length+' réponse(s)</summary>'+contents+'</details>';
+ const subjectSets=window.PGA_MOCK_EXAMS||{};
+ const examDetails=[["Examen blanc 1","A"],["Examen blanc 2","B"]].map(([label,id])=>{
+  const qs=subjectSets[id]||[];
+  const state=((data.__mockExams||{})[id])||{};
+  const attempts=Array.isArray(state.attempts)?state.attempts:[];
+  const latest=attempts.length?attempts[attempts.length-1]:(state.submittedAt?state:null);
+  const draft=state.answers||{};
+  const progress=qs.filter(q=>String(draft[q.id]||"").trim()).length;
+  let info="";
+  if(latest){
+   const content=qs.map(q=>{
+    const written=String((latest.answers||{})[q.id]||"");
+    const grade=(latest.grades||[]).find(g=>g.id===q.id);
+    return '<div style="border-top:1px solid #d5e4df;padding:9px 0"><b>Question '+q.id+' — '+safe(q.question)+'</b><p style="white-space:pre-wrap">'+safe(written||"Non renseignée")+'</p><small>'+safe(q.type)+' · '+safe(grade?grade.matched+"/"+grade.total+" notions détectées":"Non corrigé")+'</small></div>';
+   }).join("");
+   info='<p><b>Dernière note indicative : '+safe(Number(latest.score20).toFixed(1))+'/20</b> · '+attempts.length+' tentative(s) terminée(s)</p>'+
+     '<details><summary>Consulter les 25 réponses et les éléments repérés</summary>'+content+'</details>';
+   if(attempts.length>1)info+='<details><summary>Historique des notes</summary>'+attempts.map((a,i)=>'<p>Tentative '+(i+1)+' : '+safe(Number(a.score20).toFixed(1))+'/20 — '+safe(a.submittedAt||"")+'</p>').join("")+'</details>';
+  }
+  if(!latest&&!progress)info='<p class="muted">Pas encore commencé.</p>';
+  else if(!state.submittedAt&&progress)info+='<p class="muted">Nouvelle tentative en cours : '+progress+'/25 réponses rédigées, non remise.</p>';
+  return '<details style="margin:10px 0"><summary>'+safe(label)+' : '+(latest?safe(Number(latest.score20).toFixed(1))+'/20 (indicatif)':progress+'/25 réponses en cours')+'</summary>'+info+'</details>';
  }).join("");
+
  return '<article class="card"><h3>'+safe(r.student_label||"Étudiant")+'</h3><p class="muted">Dernière synchronisation : '+safe(ts)+'</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+metric("Modules ouverts",visited+"/"+modules.length)+metric("Modules marqués étudiés",studied+"/"+modules.length)+metric("Réponses rédigées",answered+"/"+questions.length)+metric("Questions maîtrisées",mastered+"/"+questions.length)+'</div><h4>Quiz de validation — suivi prioritaire</h4>'+validationSummary+'<h4>Entraînement et autoévaluations</h4>'+moduleDetails+'<h4>Examens blancs</h4>'+examDetails+'</article>';
 }
 async function refreshCoach(){
