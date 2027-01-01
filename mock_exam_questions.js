@@ -249,7 +249,7 @@ window.PGA_MOCK_EXAMS={
         "non|pas|insuffisant",
         "chronolog|segment|vitesse",
         "observ|evalu|test",
-        "cause|diagnost|hypothes"
+        "conclure|cause|diagnost|hypothes"
       ]
     },
     {
@@ -410,7 +410,7 @@ window.PGA_MOCK_EXAMS={
         "poignet",
         "avant bras|grip|prehension",
         "bas du corps",
-        "hypothes|pas automatiquement|test|verifi"
+        "automatiquement|hypothes|test|verifi"
       ]
     },
     {
@@ -504,8 +504,7 @@ window.PGA_MOCK_EXAMS={
       "question": "Une personne te demande de garantir +10 % en six semaines avec SuperSpeed. Que réponds-tu et comment suis-tu les résultats ?",
       "answer": "Refuser de garantir ; chiffre indicatif du support ; mesurer la vitesse de club avant/après dans des conditions comparables ; individualiser.",
       "criteria": [
-        "pas|non|aucune garantie|variable",
-        "10",
+        "refuser|garantir|aucune garantie|variable",
         "mesur|vitesse",
         "avant|apres|compar",
         "adapt|individual"
@@ -532,7 +531,7 @@ window.PGA_MOCK_EXAMS={
       "criteria": [
         "tronc|thorax",
         "bassin fixe|bassin stable|immobile",
-        "bassin mobil|bassin accompagne|mouvement bassin",
+        "mouvement du bassin|bassin mobil|bassin accompagne|mouvement bassin",
         "complete|deux sens",
         "10|15"
       ]
@@ -559,7 +558,7 @@ window.PGA_MOCK_EXAMS={
         "dorsiflexion",
         "elastique",
         "search and destroy",
-        "protocole|demonstra|adapt"
+        "confirmer|protocole|demonstra|adapt"
       ]
     },
     {
