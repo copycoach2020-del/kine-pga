@@ -196,6 +196,7 @@ function openModule(n){
  ''+
  '</div>'+syllabusOriginalGallery(n)+'<div class="card"><hr><h3>Quiz d’entraînement</h3><p>'+qCount+' questions ouvertes avec réponses masquées à la demande pour ce module.</p><button onclick="startModuleQuestions('+n+')">S’entraîner sur le module '+n+'</button><button class="secondary" onclick="openValidation('+n+')">Passer le quiz de validation</button></div>';
  slideIndex=0;showSlide(0);
+ if(n===23 && window.renderExerciseDemos23)window.renderExerciseDemos23();
  if(n===11){
    const audio=document.getElementById("moduleAudio");
    audio.hidden=true;
@@ -300,7 +301,7 @@ function exportProgress(){const b=new Blob([JSON.stringify(store,null,2)],{type:
 function resetProgress(){if(confirm("Supprimer les réponses sauvegardées sur cet appareil ?")){store={};save();renderQuestions();renderExam();renderStats()}}
 document.getElementById("filter").innerHTML+=modules.map(m=>'<option value="'+m.n+'">Module '+m.n+'</option>').join("");
 renderModules();renderQuestions();renderExam();showTab("modules");
-</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script src="visual_cards_12.js"></script><script src="visual_cards_13.js"></script><script src="visual_cards_14.js"></script><script src="visual_cards_15.js"></script><script src="visual_cards_16.js"></script><script src="visual_cards_17.js"></script><script src="visual_cards_18.js"></script><script src="visual_cards_19.js"></script><script src="visual_cards_20.js"></script><script src="visual_cards_21.js"></script><script src="visual_cards_22.js"></script><script src="visual_cards_23.js"></script><script>
+</script><script src="visual_cards.js"></script><script src="visual_cards_7_10.js"></script><script src="audit_cards.js"></script><script src="visual_cards_11.js"></script><script src="visual_cards_12.js"></script><script src="visual_cards_13.js"></script><script src="visual_cards_14.js"></script><script src="visual_cards_15.js"></script><script src="visual_cards_16.js"></script><script src="visual_cards_17.js"></script><script src="visual_cards_18.js"></script><script src="visual_cards_19.js"></script><script src="visual_cards_20.js"></script><script src="visual_cards_21.js"></script><script src="visual_cards_22.js"></script><script src="visual_cards_23.js"></script><script src="exercise_demos_23.js"></script><script>
 /* Adapter les commandes au début et à la fin de chaque jeu de fiches. */
 (function(){
   const previousShowSlide=showSlide;
